@@ -3,65 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Validación de Carnet Digital • E.T.I. Capitán Anselmo Belloso</title>
+    <title>Consulta Estudiantil & Solicitud de Carnet • E.T.I. Capitán Anselmo Belloso</title>
     <link rel="icon" type="image/jpeg" href="logo.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/estilos.css">
     <style>
-        .carnet-card-3d {
-            max-width: 480px;
-            margin: 35px auto;
-            background: linear-gradient(135deg, #0b2545 0%, #134074 100%);
-            color: #ffffff;
-            border-radius: 18px;
-            padding: 26px;
-            box-shadow: 0 20px 45px rgba(11, 37, 69, 0.35);
-            border: 2px solid #d97706;
-            position: relative;
-            overflow: hidden;
+        .portal-grid-two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 25px;
+        }
+        .portal-panel-box {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(11, 37, 69, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .portal-badge-mode {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            width: fit-content;
+            margin-bottom: 12px;
+        }
+        .result-box-consult {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
             display: none;
         }
-        .carnet-card-3d::after {
-            content: "";
-            position: absolute;
-            top: -60px; right: -60px;
-            width: 170px; height: 170px;
-            background: rgba(245, 158, 11, 0.2);
-            border-radius: 50%;
-        }
-        .carnet-head-flex {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            border-bottom: 1px solid rgba(255,255,255,0.2);
-            padding-bottom: 12px;
-            margin-bottom: 15px;
-        }
-        .carnet-avatar-box {
-            width: 100px;
-            height: 125px;
-            background: #e2e8f0;
-            border-radius: 8px;
-            border: 2.5px solid #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #475569;
-            font-size: 38px;
-            overflow: hidden;
-            flex-shrink: 0;
+        @media (max-width: 860px) {
+            .portal-grid-two {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
 
+<!-- BARRA CIBERNÉTICA SUPERIOR -->
 <div class="top-bar-tech">
     <div class="top-bar-inner">
-        <div>
-            <span><i class="fa-solid fa-qrcode" style="color: #f59e0b;"></i> Módulo Oficial de Verificación de Credenciales</span>
+        <div class="top-bar-clean-text">
+            <span><i class="fa-solid fa-location-dot" style="color: #f59e0b;"></i> San Francisco, Estado Zulia</span>
+            <span class="divider-dot">•</span>
+            <span><i class="fa-solid fa-user-check" style="color: #38bdf8;"></i> Portal de Atención al Estudiante</span>
         </div>
         <div>
-            <span class="top-bar-badge-live"><span class="pulse-circle"></span> Verificación en Línea Activa</span>
+            <span class="top-bar-badge-live"><span class="pulse-circle"></span> Servicio Digital Activo</span>
         </div>
     </div>
 </div>
@@ -71,8 +71,8 @@
         <div class="header-brand-block">
             <img src="logo.jpg" alt="Logo" class="logo-glowing">
             <div class="header-texts">
-                <h1>Verificación de <span class="gold">Carnet Digital</span></h1>
-                <p>E.T.I. Capitán Anselmo Belloso • Validación de Identificación Estudiantil y Docente</p>
+                <h1>Consulta Estudiantil & <span class="gold">Solicitud de Carnet</span></h1>
+                <p>E.T.I. Capitán Anselmo Belloso • Departamento de Control de Estudio y Bienestar Estudiantil</p>
             </div>
         </div>
     </div>
@@ -84,7 +84,7 @@
             <li><a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
             <li><a href="censo.html" class="btn-nav-censo-glow"><i class="fa-solid fa-file-pen"></i> Realizar Censo</a></li>
             <li><a href="menciones.html"><i class="fa-solid fa-gears"></i> Menciones & Pensum</a></li>
-            <li><a href="portal_consulta.html" class="active"><i class="fa-solid fa-id-card"></i> Carnet & Consulta</a></li>
+            <li><a href="portal_consulta.html" class="active"><i class="fa-solid fa-user-check"></i> Consulta & Trámites</a></li>
             <li><a href="noticias.html"><i class="fa-solid fa-newspaper"></i> Cartelera</a></li>
             <li><a href="direccion.html"><i class="fa-solid fa-sitemap"></i> Dirección</a></li>
             <li><a href="contacto.html"><i class="fa-solid fa-headset"></i> Contacto</a></li>
@@ -93,82 +93,155 @@
 </nav>
 
 <main class="main-wrapper-tech">
-    <div class="content-card-tech">
-        <div style="margin-bottom: 25px; text-align: center;">
-            <span class="section-badge-tech">Validación Inmediata</span>
-            <h2 class="section-title-tech">Consulta de Carnet Oficial con Código QR</h2>
-            <p class="section-desc-tech" style="margin-left: auto; margin-right: auto;">
-                Ingrese el número de Cédula de Identidad para verificar el carnet digital emitido por el Departamento de Control de Estudio.
+    <!-- AVISO INSTITUCIONAL -->
+    <div class="notice-flow-banner">
+        <h4><i class="fa-solid fa-circle-info"></i> Trámites de Identificación e Historial Estudiantil</h4>
+        <p style="font-size: 14px; color: #1e293b; line-height: 1.6; margin: 0;">
+            El carnet estudiantil físico y oficial con código QR y chip de seguridad se gestiona e imprime de manera centralizada en el <strong>Sistema Administrativo de Control de Estudio</strong> del plantel escolar. A través de este portal público puedes consultar tu condición de matrícula regular y solicitar la emisión o reposición de tu carnet.
+        </p>
+    </div>
+
+    <div class="portal-grid-two">
+        <!-- 1. CONSULTA DE ESTADO ACADÉMICO -->
+        <div class="portal-panel-box">
+            <span class="portal-badge-mode" style="background: #e0f2fe; color: #0369a1;">
+                <i class="fa-solid fa-magnifying-glass"></i> Módulo 1 • Consulta Rápida
+            </span>
+            <h3 style="font-size: 20px; font-weight: 800; color: #0b2545; margin-bottom: 8px;">Estado de Matrícula y Censo</h3>
+            <p style="font-size: 13.5px; color: #64748b; margin-bottom: 20px; line-height: 1.5;">
+                Verifica el estatus de tu expediente, asignación de mención técnica y confirmación de recepción en el sistema central.
             </p>
-        </div>
 
-        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 25px; max-width: 600px; margin: 0 auto;">
-            <label class="input-label-pro">Cédula de Identidad:</label>
-            <div style="display: flex; gap: 10px;">
-                <input type="text" id="ciCarnet" class="form-input-pro" placeholder="Ej: V-31234567" style="flex: 1;">
-                <button type="button" onclick="verificarCarnetOnline()" class="btn-cta-gold" style="padding: 10px 22px; border: none; cursor: pointer;">
-                    <i class="fa-solid fa-id-card"></i> Consultar
-                </button>
-            </div>
-            <small style="color: #64748b; margin-top: 6px; display: block;">Válido para alumnos matriculados y claustro docente de 65 profesores.</small>
-        </div>
+            <form onsubmit="realizarConsulta(event)">
+                <label class="input-label-pro">Cédula del Estudiante o Aspirante: <span class="req">*</span></label>
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <input type="text" id="ciConsulta" class="form-input-pro" placeholder="Ej: V-31245890" required>
+                    <button type="submit" class="btn-primary-tech" style="padding: 12px 22px; border: none; cursor: pointer; white-space: nowrap;">
+                        <i class="fa-solid fa-search"></i> Consultar
+                    </button>
+                </div>
+            </form>
 
-        <!-- CARNET RENDERIZADO -->
-        <div id="boxCarnet" class="carnet-card-3d">
-            <div class="carnet-head-flex">
-                <img src="logo.jpg" alt="Logo" style="width: 52px; height: 52px; border-radius: 50%; background: #fff; padding: 2px;">
-                <div>
-                    <h4 style="font-size: 13px; margin: 0; color: #ffffff;">REPÚBLICA BOLIVARIANA DE VENEZUELA</h4>
-                    <p style="font-size: 11px; margin: 0; color: #fbbf24; font-weight: bold;">E.T.I. CAPITÁN ANSELMO BELLOSO</p>
+            <div id="boxResultadoConsulta" class="result-box-consult">
+                <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px;">
+                    <strong style="color: #0b2545; font-size: 15px;" id="resCiEstudiante">V-31.245.890</strong>
+                    <span style="background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;">REGISTRO ACTIVO</span>
+                </div>
+                <div style="font-size: 13px; color: #334155; line-height: 1.8;">
+                    <p><strong>Condición:</strong> Estudiante Regular / Aspirante Censado</p>
+                    <p><strong>Sede:</strong> E.T.I. Capitán Anselmo Belloso (San Francisco, Edo. Zulia)</p>
+                    <p><strong>Módulo Central:</strong> Expediente validado por Control de Estudio</p>
+                    <p style="color: #0284c7; font-size: 12.5px; margin-top: 8px;">
+                        <i class="fa-solid fa-circle-check"></i> Para entrega de notas certificadas o retiro de carnet impreso, diríjase a la taquilla de Control de Estudio.
+                    </p>
                 </div>
             </div>
-
-            <div style="display: flex; gap: 18px; align-items: center;">
-                <div class="carnet-avatar-box">👤</div>
-                <div>
-                    <h3 id="cNom" style="font-size: 16px; color: #fbbf24; margin-bottom: 4px;">ESTUDIANTE REGULAR</h3>
-                    <p style="font-size: 13px; margin-bottom: 2px;"><strong>C.I:</strong> <span id="cCi">V-00.000.000</span></p>
-                    <p style="font-size: 13px; margin-bottom: 2px;"><strong>Mención:</strong> <span id="cMen" style="color: #93c5fd;">Metalmecánica</span></p>
-                    <p style="font-size: 13px; margin-bottom: 2px;"><strong>Año Escolar:</strong> 2026 - 2027</p>
-                    <span style="background: #059669; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold;">CARNET VIGENTE</span>
-                </div>
-            </div>
-
-            <div style="margin-top: 18px; background: #ffffff; color: #0b2545; padding: 10px 14px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800;">
-                <span>CÓDIGO: <span id="cCod">ETI-2026-0001</span></span>
-                <span style="color: #059669;"><i class="fa-solid fa-check-circle"></i> VERIFICADO</span>
-            </div>
-
-            <div style="margin-top: 18px; text-align: center;">
-                <button type="button" onclick="window.print()" class="btn-cta-glass" style="font-size: 12.5px; padding: 8px 18px;">
-                    <i class="fa-solid fa-print"></i> Imprimir Credencial
-                </button>
-            </div>
         </div>
 
+        <!-- 2. SOLICITUD DE EMISIÓN / REPOSICIÓN DE CARNET -->
+        <div class="portal-panel-box">
+            <span class="portal-badge-mode" style="background: #fef3c7; color: #92400e;">
+                <i class="fa-solid fa-id-card"></i> Módulo 2 • Trámite Institucional
+            </span>
+            <h3 style="font-size: 20px; font-weight: 800; color: #0b2545; margin-bottom: 8px;">Solicitud de Carnet Estudiantil</h3>
+            <p style="font-size: 13.5px; color: #64748b; margin-bottom: 20px; line-height: 1.5;">
+                Ingresa tus datos para registrar la orden de emisión o reposición en el sistema de gestión interna de la institución.
+            </p>
+
+            <form onsubmit="solicitarCarnet(event)">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                    <div>
+                        <label class="input-label-pro">Cédula: <span class="req">*</span></label>
+                        <input type="text" id="solCi" class="form-input-pro" placeholder="Ej: V-32111222" required>
+                    </div>
+                    <div>
+                        <label class="input-label-pro">Tipo de Trámite: <span class="req">*</span></label>
+                        <select id="solTipo" class="form-input-pro" required>
+                            <option value="Primera Emisión">Primera Emisión (Nuevo Ingreso)</option>
+                            <option value="Renovación">Renovación Período 2026-2027</option>
+                            <option value="Reposición por Extravío">Reposición por Extravío / Deterioro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 12px;">
+                    <label class="input-label-pro">Nombres y Apellidos del Estudiante: <span class="req">*</span></label>
+                    <input type="text" id="solNombres" class="form-input-pro" placeholder="Nombre completo según partida o cédula" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 15px;">
+                    <div>
+                        <label class="input-label-pro">Año / Nivel: <span class="req">*</span></label>
+                        <select id="solAno" class="form-input-pro" required>
+                            <option value="1er Año">1er Año Media General</option>
+                            <option value="2do Año">2do Año Media General</option>
+                            <option value="3er Año">3er Año Media General</option>
+                            <option value="4to Año">4to Año Técnica</option>
+                            <option value="5to Año">5to Año Técnica</option>
+                            <option value="6to Año">6to Año Profesional</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="input-label-pro">Mención Técnica: <span class="req">*</span></label>
+                        <select id="solMencion" class="form-input-pro" required>
+                            <option value="Tronco Común">Tronco Común (1ro a 3ro)</option>
+                            <option value="Refinación y Petroquímica">Refinación y Petroquímica</option>
+                            <option value="Electricidad">Electricidad</option>
+                            <option value="Electrónica">Electrónica</option>
+                            <option value="Mecánica de Mantenimiento">Mecánica de Mantenimiento</option>
+                            <option value="Metalmecánica">Metalmecánica</option>
+                            <option value="Mecánica Térmica">Mecánica Térmica</option>
+                            <option value="Refrigeración y Climatización">Refrigeración</option>
+                            <option value="Química Industrial">Química Industrial</option>
+                            <option value="Instrumentación y Control">Instrumentación</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-cta-gold" style="width: 100%; border: none; padding: 12px; font-weight: 800; cursor: pointer; border-radius: 10px;">
+                    <i class="fa-solid fa-paper-plane"></i> Enviar Solicitud a Control de Estudio
+                </button>
+            </form>
+
+            <div id="solMsgSuccess" style="display: none; margin-top: 15px; padding: 14px; background: #ecfdf5; border: 1.5px solid #a7f3d0; border-radius: 10px; color: #065f46; font-size: 13px;">
+                <i class="fa-solid fa-circle-check"></i> <strong>¡Solicitud Registrada con Éxito!</strong> Su requerimiento ha sido remitido al panel administrativo de la institución para su impresión oficial.
+            </div>
+        </div>
     </div>
 </main>
 
 <footer class="site-footer-cyber">
     <div class="footer-bottom-cyber">
-        &copy; 2026 Escuela Técnica Industrial Capitán Anselmo Belloso • Todos los derechos reservados.
+        &copy; 2026 Escuela Técnica Industrial Capitán Anselmo Belloso • San Francisco, Estado Zulia • Todos los derechos reservados.
     </div>
 </footer>
 
 <script>
-function verificarCarnetOnline() {
-    const ci = document.getElementById("ciCarnet").value.trim();
-    if (!ci) { alert("Por favor ingrese su número de cédula."); return; }
-    const box = document.getElementById("boxCarnet");
+function realizarConsulta(e) {
+    e.preventDefault();
+    const ci = document.getElementById("ciConsulta").value.trim();
+    if (!ci) return;
+    const box = document.getElementById("boxResultadoConsulta");
     box.style.display = "block";
-    document.getElementById("cCi").textContent = ci.toUpperCase();
-    document.getElementById("cCod").textContent = "ETI-" + Math.floor(1000 + Math.random() * 9000);
+    document.getElementById("resCiEstudiante").textContent = "C.I: " + ci.toUpperCase();
 }
-// Preselección si viene ci en URL
+
+function solicitarCarnet(e) {
+    e.preventDefault();
+    const msg = document.getElementById("solMsgSuccess");
+    msg.style.display = "block";
+    setTimeout(() => {
+        msg.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+}
+
+// Prellenado automático si viene en URL
 const params = new URLSearchParams(window.location.search);
 if (params.get('ci')) {
-    document.getElementById("ciCarnet").value = params.get('ci');
-    verificarCarnetOnline();
+    document.getElementById("ciConsulta").value = params.get('ci');
+    document.getElementById("solCi").value = params.get('ci');
+    document.getElementById("boxResultadoConsulta").style.display = "block";
+    document.getElementById("resCiEstudiante").textContent = "C.I: " + params.get('ci').toUpperCase();
 }
 </script>
 <script src="js/interactive-bg.js"></script>

@@ -3,20 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Estructura Directiva • E.T.I. Capitán Anselmo Belloso</title>
+    <title>Dirección & Estructura Organizacional • E.T.I. Capitán Anselmo Belloso</title>
     <link rel="icon" type="image/jpeg" href="logo.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/estilos.css">
+    <style>
+        .directiva-hero {
+            position: relative;
+            background: linear-gradient(135deg, rgba(5, 11, 25, 0.92) 0%, rgba(11, 37, 69, 0.88) 100%),
+                        url('img/campus/fachada.jpg') center/cover no-repeat;
+            border-radius: 20px;
+            padding: 50px 40px;
+            color: #ffffff;
+            margin-bottom: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 35px rgba(11, 37, 69, 0.15);
+        }
+        .organigrama-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        .cargo-card-pro {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 10px 25px rgba(11, 37, 69, 0.05);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s;
+        }
+        .cargo-card-pro:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+            box-shadow: 0 18px 35px rgba(11, 37, 69, 0.12);
+        }
+        .cargo-icon-badge {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: #e0f2fe;
+            color: #0284c7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+        .cargo-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0b2545;
+            margin-bottom: 6px;
+        }
+        .cargo-titular {
+            font-size: 14px;
+            font-weight: 700;
+            color: #d97706;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .cargo-desc {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.6;
+            flex: 1;
+        }
+        .departamento-list {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed #e2e8f0;
+            font-size: 12.5px;
+            color: #64748b;
+        }
+    </style>
 </head>
 <body>
 
+<!-- BARRA CIBERNÉTICA SUPERIOR -->
 <div class="top-bar-tech">
     <div class="top-bar-inner">
-        <div>
-            <span><i class="fa-solid fa-sitemap" style="color: #f59e0b;"></i> Organigrama y Jefaturas Departamentales</span>
+        <div class="top-bar-clean-text">
+            <span><i class="fa-solid fa-location-dot" style="color: #f59e0b;"></i> San Francisco, Estado Zulia</span>
+            <span class="divider-dot">•</span>
+            <span><i class="fa-solid fa-sitemap" style="color: #38bdf8;"></i> Equipo Directivo y Autoridades Institucionales</span>
         </div>
         <div>
-            <span class="top-bar-badge-live"><span class="pulse-circle"></span> Claustro Docente de 65 Profesores</span>
+            <span class="top-bar-badge-live"><span class="pulse-circle"></span> Gestión 2026-2027</span>
         </div>
     </div>
 </div>
@@ -26,8 +103,8 @@
         <div class="header-brand-block">
             <img src="logo.jpg" alt="Logo" class="logo-glowing">
             <div class="header-texts">
-                <h1>Gobierno Escolar y <span class="gold">Coordinaciones</span></h1>
-                <p>E.T.I. Capitán Anselmo Belloso • Liderazgo Pedagógico, Técnico y de Control de Estudio</p>
+                <h1>Dirección & <span class="gold">Estructura Organizacional</span></h1>
+                <p>E.T.I. Capitán Anselmo Belloso • Liderazgo Educativo y Técnico Robinsoniano</p>
             </div>
         </div>
     </div>
@@ -39,7 +116,7 @@
             <li><a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
             <li><a href="censo.html" class="btn-nav-censo-glow"><i class="fa-solid fa-file-pen"></i> Realizar Censo</a></li>
             <li><a href="menciones.html"><i class="fa-solid fa-gears"></i> Menciones & Pensum</a></li>
-            <li><a href="portal_consulta.html"><i class="fa-solid fa-id-card"></i> Carnet & Consulta</a></li>
+            <li><a href="portal_consulta.html"><i class="fa-solid fa-user-check"></i> Consulta & Trámites</a></li>
             <li><a href="noticias.html"><i class="fa-solid fa-newspaper"></i> Cartelera</a></li>
             <li><a href="direccion.html" class="active"><i class="fa-solid fa-sitemap"></i> Dirección</a></li>
             <li><a href="contacto.html"><i class="fa-solid fa-headset"></i> Contacto</a></li>
@@ -48,40 +125,168 @@
 </nav>
 
 <main class="main-wrapper-tech">
-    <div class="content-card-tech">
+    <!-- HERO DIRECTIVO -->
+    <section class="directiva-hero">
+        <div style="max-width: 800px;">
+            <span class="top-bar-badge-live" style="background: rgba(245, 158, 11, 0.2); border-color: #f59e0b; color: #f59e0b; margin-bottom: 15px; display: inline-flex;">
+                <i class="fa-solid fa-landmark"></i> Institución Fundada en 1958 • 68 Años de Excelencia
+            </span>
+            <h2 style="font-size: 32px; font-weight: 900; line-height: 1.2; margin-bottom: 15px;">
+                Liderazgo con Visión Industrial, Formativa y Humana
+            </h2>
+            <p style="font-size: 15px; color: #e2e8f0; line-height: 1.7;">
+                El equipo directivo de la Escuela Técnica Industrial Capitán Anselmo Belloso coordina las dimensiones académicas, técnicas de taller, administrativas y de enlace comunitario con el Ministerio del Poder Popular para la Educación y el tejido empresarial y petrolero del Estado Zulia.
+            </p>
+        </div>
+    </section>
+
+    <!-- ESTRUCTURA DIRECTIVA -->
+    <section class="content-card-tech">
         <div style="margin-bottom: 25px;">
-            <span class="section-badge-tech">Estructura Organizacional</span>
-            <h2 class="section-title-tech">Departamentos y Jefaturas Técnicas</h2>
-            <p class="section-desc-tech">Articulación permanente entre el Ministerio de Educación, la Zona Educativa Zulia y el aparato socio-productivo.</p>
+            <span class="section-badge-tech"><i class="fa-solid fa-users-gear"></i> Cuadro Directivo y Coordinaciones</span>
+            <h2 class="section-title-tech">Organigrama y Dependencias Oficiales</h2>
+            <p class="section-desc-tech">
+                Cada coordinación garantiza el cumplimiento estricto del pensum de 6 años, el cuidado de la infraestructura de talleres y el resguardo de la data escolar.
+            </p>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
-            <div style="background: var(--slate-50); border-left: 6px solid #0b2545; border-radius: 8px; padding: 22px; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
-                <h3 style="color: #0b2545; font-size: 17px; margin-bottom: 6px;"><i class="fa-solid fa-landmark"></i> Dirección General del Plantel</h3>
-                <p style="font-size: 14px; color: #64748b;">Máxima autoridad pedagógica y administrativa. Relaciones institucionales y convenios con el sector industrial.</p>
+        <div class="organigrama-grid">
+            <!-- 1. Dirección General -->
+            <div class="cargo-card-pro">
+                <div class="cargo-icon-badge" style="background: #fef3c7; color: #d97706;">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <h3 class="cargo-title">Dirección General</h3>
+                <span class="cargo-titular"><i class="fa-solid fa-id-badge"></i> Máxima Autoridad Institucional</span>
+                <p class="cargo-desc">
+                    Responsable de la dirección pedagógica, gerencial y administrativa del plantel, velando por las directrices del MPPE y la Zona Educativa del Estado Zulia.
+                </p>
+                <div class="departamento-list">
+                    <strong>Atención:</strong> Lunes a Viernes • 7:30 AM - 1:00 PM
+                </div>
             </div>
 
-            <div style="background: var(--slate-50); border-left: 6px solid #d97706; border-radius: 8px; padding: 22px; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
-                <h3 style="color: #d97706; font-size: 17px; margin-bottom: 6px;"><i class="fa-solid fa-gears"></i> Subdirección Técnica y Jefatura de Talleres</h3>
-                <p style="font-size: 14px; color: #64748b;">Supervisión de los talleres de Metalmecánica, Electrónica, Térmica, Química, Petróleo, Alimentos y pasantías de 480h.</p>
+            <!-- 2. Subdirección Académica -->
+            <div class="cargo-card-pro">
+                <div class="cargo-icon-badge">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                </div>
+                <h3 class="cargo-title">Subdirección Académica</h3>
+                <span class="cargo-titular"><i class="fa-solid fa-graduation-cap"></i> Gestión Curricular & Docente</span>
+                <p class="cargo-desc">
+                    Supervisión de planes de evaluación, desempeño del cuerpo docente, cronograma pedagógico institucional y comisiones técnicas de las 9 menciones.
+                </p>
+                <div class="departamento-list">
+                    <strong>Coordina:</strong> Evaluaciones, Menciones y Planificación
+                </div>
             </div>
 
-            <div style="background: var(--slate-50); border-left: 6px solid #2563eb; border-radius: 8px; padding: 22px; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
-                <h3 style="color: #2563eb; font-size: 17px; margin-bottom: 6px;"><i class="fa-solid fa-folder-open"></i> Control de Estudio y Evaluación</h3>
-                <p style="font-size: 14px; color: #64748b;">Custodia de expedientes de 1.932 plazas de alumnos, sincronización del censo digital y carnetización con QR.</p>
+            <!-- 3. Subdirección Administrativa -->
+            <div class="cargo-card-pro">
+                <div class="cargo-icon-badge" style="background: #ecfdf5; color: #059669;">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+                <h3 class="cargo-title">Subdirección Administrativa</h3>
+                <span class="cargo-titular"><i class="fa-solid fa-file-invoice-dollar"></i> Recursos & Logística</span>
+                <p class="cargo-desc">
+                    Administración de bienes nacionales, mantenimiento preventivo de aulas y pabellones de talleres, logística de insumos y personal obrero y administrativo.
+                </p>
+                <div class="departamento-list">
+                    <strong>Coordina:</strong> Bienes Nacionales y Mantenimiento
+                </div>
             </div>
 
-            <div style="background: var(--slate-50); border-left: 6px solid #10b981; border-radius: 8px; padding: 22px; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
-                <h3 style="color: #10b981; font-size: 17px; margin-bottom: 6px;"><i class="fa-solid fa-handshake"></i> Bienestar Estudiantil y Orientación</h3>
-                <p style="font-size: 14px; color: #64748b;">Atención psico-pedagógica a estudiantes y familias, orientación vocacional para la selección de menciones.</p>
+            <!-- 4. Coordinación de Talleres y Laboratorios -->
+            <div class="cargo-card-pro">
+                <div class="cargo-icon-badge" style="background: #ede9fe; color: #7c3aed;">
+                    <i class="fa-solid fa-gears"></i>
+                </div>
+                <h3 class="cargo-title">Coordinación de Talleres y Pasantías</h3>
+                <span class="cargo-titular"><i class="fa-solid fa-screwdriver-wrench"></i> Entorno Práctico Industrial</span>
+                <p class="cargo-desc">
+                    Supervisión de galpones de máquinas-herramientas, laboratorios de química y electrónica, normas SIAHO y articulación del programa de pasantías con empresas zulianas.
+                </p>
+                <div class="departamento-list">
+                    <strong>Áreas:</strong> Galpones 1 a 6 • Pasantías Industriales
+                </div>
+            </div>
+
+            <!-- 5. Control de Estudio y Evaluación -->
+            <div class="cargo-card-pro">
+                <div class="cargo-icon-badge" style="background: #fee2e2; color: #dc2626;">
+                    <i class="fa-solid fa-folder-closed"></i>
+                </div>
+                <h3 class="cargo-title">Control de Estudio y Evaluación</h3>
+                <span class="cargo-titular"><i class="fa-solid fa-database"></i> Registro & Expedientes</span>
+                <p class="cargo-desc">
+                    Custodia del registro de matrícula, actas de notas certificadas, títulos de Técnico Medio, censo de nuevo ingreso y carnetización estudiantil digitalizada.
+                </p>
+                <div class="departamento-list">
+                    <strong>Trámites:</strong> Notas, Certificaciones y Censos
+                </div>
+            </div>
+
+            <!-- 6. Bienestar Estudiantil y Defensoría -->
+            <div class="cargo-card-pro">
+                <div class="cargo-icon-badge" style="background: #f0fdf4; color: #16a34a;">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <h3 class="cargo-title">Orientación y Bienestar Estudiantil</h3>
+                <span class="cargo-titular"><i class="fa-solid fa-shield-heart"></i> Acompañamiento Integral</span>
+                <p class="cargo-desc">
+                    Garantía de los derechos de los jóvenes según la LOPNNA, orientación vocacional para la elección de mención y enlace con los comités de padres y representantes.
+                </p>
+                <div class="departamento-list">
+                    <strong>Programas:</strong> Orientación Vocacional y Becas
+                </div>
             </div>
         </div>
-    </div>
+    </section>
+
+    <!-- FOTOGRAFÍAS REALES DEL CAMPUS -->
+    <section class="content-card-tech">
+        <div style="margin-bottom: 25px;">
+            <span class="section-badge-tech"><i class="fa-solid fa-building-columns"></i> Infraestructura del Plantel</span>
+            <h2 class="section-title-tech">Nuestras Instalaciones en San Francisco</h2>
+            <p class="section-desc-tech">
+                Un campus técnico diseñado para la práctica real en tornos, motores, circuitos y plantas piloto industriales.
+            </p>
+        </div>
+
+        <div class="maracaibo-showcase-grid">
+            <div class="maracaibo-photo-card">
+                <img src="img/campus/fachada.jpg" alt="Fachada E.T.I. Anselmo Belloso">
+                <div class="maracaibo-photo-overlay">
+                    <span class="maracaibo-photo-tag"><i class="fa-solid fa-landmark"></i> Sede Principal</span>
+                    <h4 class="maracaibo-photo-title">Fachada Institucional</h4>
+                    <p class="maracaibo-photo-desc">Acceso principal al campus en el Municipio San Francisco, Estado Zulia.</p>
+                </div>
+            </div>
+
+            <div class="maracaibo-photo-card">
+                <img src="img/campus/talleres.jpg" alt="Galpones y Talleres Técnicos">
+                <div class="maracaibo-photo-overlay">
+                    <span class="maracaibo-photo-tag"><i class="fa-solid fa-wrench"></i> Práctica Real</span>
+                    <h4 class="maracaibo-photo-title">Galpones de Mecanizado y Talleres</h4>
+                    <p class="maracaibo-photo-desc">Área de tornos, fresadoras, calderas e instalaciones de refrigeración industrial.</p>
+                </div>
+            </div>
+
+            <div class="maracaibo-photo-card">
+                <img src="img/campus/estudiantes.jpg" alt="Comunidad Estudiantil">
+                <div class="maracaibo-photo-overlay">
+                    <span class="maracaibo-photo-tag"><i class="fa-solid fa-graduation-cap"></i> Futuro Productivo</span>
+                    <h4 class="maracaibo-photo-title">Estudiantes y Talleres</h4>
+                    <p class="maracaibo-photo-desc">Jóvenes formándose con mística de trabajo y compromiso con el desarrollo nacional.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
 
 <footer class="site-footer-cyber">
     <div class="footer-bottom-cyber">
-        &copy; 2026 Escuela Técnica Industrial Capitán Anselmo Belloso • Todos los derechos reservados.
+        &copy; 2026 Escuela Técnica Industrial Capitán Anselmo Belloso • San Francisco, Estado Zulia • Todos los derechos reservados.
     </div>
 </footer>
 
