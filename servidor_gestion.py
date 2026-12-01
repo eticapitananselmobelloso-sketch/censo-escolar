@@ -98,7 +98,7 @@ class SchoolServerHandler(BaseHTTPRequestHandler):
 
         # Front-end estático
         if path == "/" or path == "/panel" or path == "/index.html":
-            target = os.path.join(BASE_DIR, "panel_web.html")
+            target = os.path.join(BASE_DIR, "panel_gestion.html")
             self.serve_file(target)
             return
 
