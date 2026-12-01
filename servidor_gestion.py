@@ -368,6 +368,42 @@ class SchoolServerHandler(BaseHTTPRequestHandler):
                 self.send_json({"ok": True, "data": notas})
                 return
 
+            elif path.startswith("/api/mensajes"):
+                canal = "general"
+                if "?canal=" in self.path:
+                    canal = self.path.split("?canal=")[1].split("&")[0]
+                cursor.execute("SELECT * FROM mensajes WHERE canal = ? ORDER BY id ASC LIMIT 200", (canal,))
+                msgs = [dict(r) for r in cursor.fetchall()]
+                self.send_json({"ok": True, "data": msgs})
+                return
+
+            elif path == "/api/soporte/respaldo":
+                db_p = os.path.join(BASE_DIR, "censo_belloso.db")
+                size_bytes = os.path.getsize(db_p) if os.path.exists(db_p) else 0
+                cursor.execute("SELECT COUNT(*) FROM estudiantes")
+                e_cnt = cursor.fetchone()[0]
+                cursor.execute("SELECT COUNT(*) FROM notas")
+                n_cnt = cursor.fetchone()[0]
+                cursor.execute("SELECT COUNT(*) FROM usuarios")
+                u_cnt = cursor.fetchone()[0]
+                self.send_json({
+                    "ok": True,
+                    "archivo": "censo_belloso.db",
+                    "tamano_kb": round(size_bytes / 1024, 2),
+                    "fecha_servidor": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                    "estadisticas": {
+                        "estudiantes": e_cnt,
+                        "calificaciones": n_cnt,
+                        "usuarios": u_cnt
+                    }
+                })
+                return
+
+            elif path == "/api/soporte/actualizaciones":
+                cursor.execute("SELECT * FROM actualizaciones ORDER BY id DESC LIMIT 50")
+                acts = [dict(r) for r in cursor.fetchall()]
+                self.send_json({"ok": True, "data": acts})
+                return
             else:
                 self.send_error_json("Endpoint no encontrado", 404)
 
@@ -626,6 +662,52 @@ class SchoolServerHandler(BaseHTTPRequestHandler):
                 })
                 return
 
+            # --- ENDPOINTS MENSAJERIA ---
+            elif path == "/api/mensajes":
+                rem_id = body.get("remitente_id", 0)
+                rem_nom = body.get("remitente_nombre", "Usuario")
+                rem_rol = body.get("remitente_rol", "Docente")
+                canal = body.get("canal", "general")
+                tipo = body.get("tipo", "texto")
+                contenido = body.get("contenido", "").strip()
+                archivo_url = body.get("archivo_url", "")
+                nombre_archivo = body.get("nombre_archivo", "")
+                if not contenido and not archivo_url:
+                    self.send_error_json("El mensaje no puede estar vacio", 400)
+                    return
+                cursor.execute("INSERT INTO mensajes (emisor_id, emisor_nombre, emisor_rol, canal, contenido, tipo, adjunto_url, adjunto_nombre) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", (rem_id, rem_nom, rem_rol, canal, contenido, tipo, archivo_url, nombre_archivo))
+                conn.commit()
+                self.send_json({"ok": True, "id": cursor.lastrowid, "message": "Mensaje enviado"})
+                return
+
+            # --- ENDPOINTS SOPORTE ---
+            elif path == "/api/soporte/crear_respaldo":
+                import shutil
+                backups_dir = os.path.join(BASE_DIR, "respaldos_bd")
+                os.makedirs(backups_dir, exist_ok=True)
+                stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                dest_file = f"respaldo_censo_belloso_{stamp}.db"
+                dest_path = os.path.join(backups_dir, dest_file)
+                src_db = os.path.join(BASE_DIR, "censo_belloso.db")
+                shutil.copy2(src_db, dest_path)
+                self.send_json({
+                    "ok": True,
+                    "message": f"Respaldo generado con exito: {dest_file}",
+                    "archivo": dest_file,
+                    "ruta": dest_path,
+                    "tamano_kb": round(os.path.getsize(dest_path)/1024, 2),
+                    "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                })
+                return
+
+            elif path == "/api/soporte/actualizaciones":
+                version = body.get("version", "v2.1")
+                descripcion = body.get("descripcion", "Actualizacion institucional")
+                autor = body.get("autor", "Soporte")
+                cursor.execute("INSERT INTO actualizaciones (version, descripcion, creado_por, estado) VALUES (?, ?, ?, ?)", (version, descripcion, autor, "aplicada"))
+                conn.commit()
+                self.send_json({"ok": True, "message": "Actualizacion registrada y desplegada en el sistema."})
+                return
             else:
                 self.send_error_json("Ruta POST no encontrada", 404)
 
