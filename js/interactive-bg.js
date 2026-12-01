@@ -46,7 +46,7 @@
             'rgba(37, 99, 235, ',   // Azul venezolano / eléctrico
             'rgba(6, 182, 212, ',   // Cyan Lago de Maracaibo
             'rgba(245, 158, 11, ',  // Dorado Sol de Maracaibo / Rayo Catatumbo
-            'rgba(16, 185, 129, '   // Esmeralda Robinsoniano
+            'rgba(16, 185, 129, '   // Esmeralda Institucional
         ];
 
         var numParticles = Math.min(Math.floor((window.innerWidth * window.innerHeight) / 14000), 75);
