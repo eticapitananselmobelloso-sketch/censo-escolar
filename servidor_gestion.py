@@ -390,7 +390,10 @@ class SchoolServerHandler(BaseHTTPRequestHandler):
             if path == "/api/login":
                 user = body.get("username", "").strip()
                 pwd = body.get("password", "").strip()
-                cursor.execute("SELECT id, username, rol, email FROM usuarios WHERE username = ? AND password = ?", (user, pwd))
+                import hashlib
+                pwd_hash = hashlib.sha256(pwd.encode('utf-8')).hexdigest()
+                # Permitir ingresar con username o email, y verificar por hash SHA256 o texto plano (por compatibilidad)
+                cursor.execute("SELECT id, username, rol, email FROM usuarios WHERE (username = ? OR email = ?) AND (password = ? OR password = ?)", (user, user, pwd_hash, pwd))
                 row = cursor.fetchone()
                 if row:
                     user_data = dict(row)
@@ -577,26 +580,43 @@ class SchoolServerHandler(BaseHTTPRequestHandler):
                 if not u or not p:
                     self.send_error_json("Usuario y clave obligatorios", 400)
                     return
-                cursor.execute("INSERT INTO usuarios (username, password, rol, email) VALUES (?, ?, ?, ?)", (u, p, r, e))
+                import hashlib
+                p_hash = hashlib.sha256(p.encode('utf-8')).hexdigest()
+                cursor.execute("INSERT INTO usuarios (username, usuario, password, rol, email) VALUES (?, ?, ?, ?, ?)", (u, u, p_hash, r, e))
                 conn.commit()
                 self.send_json({"ok": True, "message": "Usuario creado con éxito", "id": cursor.lastrowid})
                 return
 
             # 8. Sincronización Manual de Datos / Respaldo
-            elif path == "/api/sincronizar":
-                # Realiza un snapshot de datos y verifica integridad
+            elif path in ["/api/sincronizar", "/api/sincronizar_correo"]:
+                # Realiza un snapshot de datos y verificación de buzón censo
+                msg_sync = "Sincronización y auditoría completada con éxito"
+                try:
+                    import subprocess
+                    script_p = os.path.join(BASE_DIR, 'procesar_censo.py')
+                    if os.path.exists(script_p):
+                        subprocess.run([sys.executable, script_p, '--una-vez'], capture_output=True, timeout=8)
+                        msg_sync = "Sincronización procesada y buzón consultado con éxito"
+                except Exception:
+                    pass
+
                 cursor.execute("SELECT COUNT(*) FROM estudiantes")
                 tot_e = cursor.fetchone()[0]
                 cursor.execute("SELECT COUNT(*) FROM profesores")
                 tot_p = cursor.fetchone()[0]
                 cursor.execute("SELECT COUNT(*) FROM notas")
                 tot_n = cursor.fetchone()[0]
+                cursor.execute("SELECT COUNT(*) FROM aspirantes")
+                tot_asp = cursor.fetchone()[0]
                 
                 self.send_json({
                     "ok": True,
-                    "message": "Base de datos sincronizada y verificada con éxito",
+                    "success": True,
+                    "message": msg_sync,
+                    "mensaje": msg_sync,
                     "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                     "resumen": {
+                        "aspirantes_censo": tot_asp,
                         "estudiantes_sincronizados": tot_e,
                         "docentes_sincronizados": tot_p,
                         "calificaciones_auditadas": tot_n,

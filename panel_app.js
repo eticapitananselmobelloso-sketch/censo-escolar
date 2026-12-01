@@ -1,5 +1,5 @@
 /**
- * SISTEMA INTEGRAL DE CONTROL DE ESTUDIOS (SIGE-CE)
+ * SISTEMA INTEGRAL DE CONTROL DE ESTUDIOS (SISTEMA ONLINE)
  * E.T.I. Capitán Anselmo Belloso - Puerto 8088
  * Frontend Controller SPA
  */
