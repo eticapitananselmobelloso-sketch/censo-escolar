@@ -1075,3 +1075,24 @@ header.site-header-cyber {
     padding: 24px 18px;
   }
 }
+
+/* Tipografía y estilo limpio para la barra superior institucional */
+.top-bar-clean-text {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+  letter-spacing: 0.2px;
+}
+.top-bar-clean-text span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.top-bar-clean-text .divider-dot {
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 14px;
+}
