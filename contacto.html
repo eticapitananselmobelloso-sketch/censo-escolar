@@ -3,102 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E.T.I. Capitán Anselmo Belloso - Contacto</title>
-    <style>
-        :root {
-            --color-primario: #1e3a8a; /* Azul insignia */
-            --color-secundario: #d97706; /* Naranja/Oro logo */
-            --color-fondo: #f8fafc;
-        }
-
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: var(--color-fondo); color: #333; line-height: 1.6; }
-
-        /* Cabecera profesional */
-        header { 
-            background: linear-gradient(135deg, var(--color-primario) 0%, #0f172a 100%); 
-            color: white; 
-            padding: 40px 20px; 
-            text-align: center;
-        }
-        .logo-header { width: 120px; height: 120px; object-fit: contain; margin-bottom: 15px; border: 3px solid white; border-radius: 50%; padding: 5px; background: white; }
-        h1 { margin: 0; font-size: 32px; letter-spacing: -0.5px; }
-        p.subtitulo { margin: 5px 0 0 0; color: #cbd5e1; font-size: 16px; font-weight: 300; }
-
-        /* Menú elegante */
-        nav { 
-            background-color: white; 
-            text-align: center; 
-            padding: 15px 0;
-            position: sticky; top: 0;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-            z-index: 100;
-        }
-        nav a { 
-            margin: 0 15px; text-decoration: none; font-weight: 700; color: var(--color-primario);
-            font-size: 14px; text-transform: uppercase; transition: color 0.3s;
-        }
-        nav a:hover, nav a.active { color: var(--color-secundario); border-bottom: 2px solid var(--color-secundario); padding-bottom: 4px; }
-
-        .container { max-width: 850px; margin: 40px auto; background: white; padding: 50px; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
-        h2 { color: var(--color-primario); border-left: 5px solid var(--color-secundario); padding-left: 15px; margin-bottom: 25px; }
-        
-        .form-grupo { margin-bottom: 15px; }
-        .form-grupo label { display: block; margin-bottom: 5px; font-weight: bold; color: var(--color-primario); }
-        .form-grupo input, .form-grupo textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
-        
-        .btn-enviar {
-            background-color: var(--color-secundario);
-            color: white; padding: 12px 30px; border: none; border-radius: 6px;
-            font-weight: bold; cursor: pointer; width: 100%; transition: background 0.3s;
-        }
-        .btn-enviar:hover { background-color: #b45309; }
-        
-        footer { text-align: center; padding: 40px; font-size: 14px; color: #64748b; }
-    </style>
+    <title>Contacto y Atención al Ciudadano • E.T.I. Capitán Anselmo Belloso</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
-<header>
-    <img src="logo.jpg" alt="Logo ETI" class="logo-header">
-    <h1>E.T.I. Capitán Anselmo Belloso</h1>
-    <p class="subtitulo">Centro de Control de Estudio e Información</p>
-</header>
-
-<nav>
-    <a href="index.html">Inicio</a>
-    <a href="censo.html">Censo</a>
-    <a href="noticias.html">Noticias</a>
-    <a href="direccion.html">Dirección</a>
-    <a href="contacto.html" class="active">Contacto</a>
-</nav>
-
-<div class="container">
-    <h2>Contacto</h2>
-    <p>Para consultas sobre inscripciones o solicitudes de documentos, utiliza los siguientes canales:</p>
-    
-    <p><strong>📧 Correo:</strong> e.t.icapitananselmobelloso@gmail.com</p>
-
-    <h2>Enviar un Mensaje Directo</h2>
-    <form action="https://formspree.io/f/xojodyva" method="POST">
-        <div class="form-grupo">
-            <label for="nombre">Nombre Completo:</label>
-            <input type="text" id="nombre" name="nombre" required placeholder="Ej. Juan Pérez">
+<div class="top-bar-tech">
+    <div class="top-bar-inner">
+        <div>
+            <span><i class="fa-solid fa-headset" style="color: #f59e0b;"></i> Atención al Representante y Estudiantes</span>
         </div>
-        <div class="form-grupo">
-            <label for="email">Correo Electrónico:</label>
-            <input type="email" id="email" name="email" required placeholder="Ej. juan@correo.com">
+        <div>
+            <span class="top-bar-badge-live"><span class="pulse-circle"></span> Horario: 7:30 AM a 1:00 PM</span>
         </div>
-        <div class="form-grupo">
-            <label for="mensaje">Mensaje:</label>
-            <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Escriba su consulta aquí..."></textarea>
-        </div>
-        <button type="submit" class="btn-enviar">Enviar Mensaje</button>
-    </form>
+    </div>
 </div>
 
-<footer>
-    &copy; 2026 E.T.I. Capitán Anselmo Belloso | Todos los derechos reservados.
+<header class="site-header-cyber">
+    <div class="header-wrapper-tech">
+        <div class="header-brand-block">
+            <img src="logo.jpg" alt="Logo" class="logo-glowing">
+            <div class="header-texts">
+                <h1>Canales Oficiales de <span class="gold">Atención y Contacto</span></h1>
+                <p>E.T.I. Capitán Anselmo Belloso • San Francisco, Estado Zulia - Venezuela</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<nav class="site-nav-glass">
+    <div class="nav-container-tech">
+        <ul class="nav-links-tech">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li><a href="censo.html" class="btn-nav-censo-glow"><i class="fa-solid fa-file-pen"></i> Realizar Censo</a></li>
+            <li><a href="menciones.html"><i class="fa-solid fa-gears"></i> Menciones & Pensum</a></li>
+            <li><a href="portal_consulta.html"><i class="fa-solid fa-id-card"></i> Carnet & Consulta</a></li>
+            <li><a href="noticias.html"><i class="fa-solid fa-newspaper"></i> Cartelera</a></li>
+            <li><a href="direccion.html"><i class="fa-solid fa-sitemap"></i> Dirección</a></li>
+            <li><a href="contacto.html" class="active"><i class="fa-solid fa-headset"></i> Contacto</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="main-wrapper-tech">
+    <div class="content-card-tech">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px;">
+            
+            <!-- DATOS INSTITUCIONALES -->
+            <div>
+                <span class="section-badge-tech">Sede Principal</span>
+                <h2 style="font-size: 24px; color: #0b2545; margin-bottom: 15px;">Información de la Institución</h2>
+                
+                <div style="background: var(--slate-50); border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px; margin-bottom: 20px;">
+                    <p style="margin-bottom: 12px;"><i class="fa-solid fa-location-dot" style="color: #f59e0b; width: 20px;"></i> <strong>Ubicación:</strong><br>Avenida Principal, Parroquia San Francisco, Municipio San Francisco, Estado Zulia.</p>
+                    <p style="margin-bottom: 12px;"><i class="fa-solid fa-envelope" style="color: #f59e0b; width: 20px;"></i> <strong>Correo Oficial:</strong><br>e.t.icapitananselmobelloso@gmail.com</p>
+                    <p style="margin-bottom: 12px;"><i class="fa-solid fa-phone" style="color: #f59e0b; width: 20px;"></i> <strong>Control de Estudio:</strong><br>+58 (261) 735-0000</p>
+                    <p><i class="fa-solid fa-users" style="color: #f59e0b; width: 20px;"></i> <strong>Comunidad Educativa:</strong><br>1.932 plazas de alumnos • 65 profesores • 9 menciones</p>
+                </div>
+
+                <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #2563eb; padding: 18px; border-radius: 8px;">
+                    <h4 style="color: #1e40af; margin-bottom: 6px;"><i class="fa-solid fa-circle-question"></i> ¿Dudas sobre el Censo?</h4>
+                    <p style="font-size: 13.5px; color: #1e3a8a;">
+                        El proceso de censo se realiza de manera 100% digital a través de la pestaña <a href="censo.html" style="color: #2563eb; font-weight: bold;">Realizar Censo</a>. Solo debe acudir al plantel cuando reciba la citación formal en su correo.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FORMULARIO DIRECTO -->
+            <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 26px; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
+                <h3 style="color: #0b2545; font-size: 19px; margin-bottom: 15px;"><i class="fa-solid fa-paper-plane" style="color: #d97706;"></i> Enviar Mensaje a Control de Estudio</h3>
+                <form action="https://formsubmit.co/e.t.icapitananselmobelloso@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="Mensaje desde Contacto Web ETI">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+
+                    <div style="margin-bottom: 14px;">
+                        <label class="input-label-pro">Nombre Completo <span class="req">*</span></label>
+                        <input type="text" name="nombre" class="form-input-pro" placeholder="Ej: Ana María Rincón" required>
+                    </div>
+
+                    <div style="margin-bottom: 14px;">
+                        <label class="input-label-pro">Correo Electrónico <span class="req">*</span></label>
+                        <input type="email" name="email" class="form-input-pro" placeholder="ejemplo@correo.com" required>
+                    </div>
+
+                    <div style="margin-bottom: 14px;">
+                        <label class="input-label-pro">Teléfono Móvil</label>
+                        <input type="tel" name="telefono" class="form-input-pro" placeholder="0414-0000000">
+                    </div>
+
+                    <div style="margin-bottom: 14px;">
+                        <label class="input-label-pro">Asunto o Mención de Consulta</label>
+                        <select name="asunto" class="form-input-pro">
+                            <option value="Censo y Admisión">Censo Escolar y Admisión</option>
+                            <option value="Información de Carreras">Pensum de las 9 Menciones</option>
+                            <option value="Carnets y Verificación">Carnetización Digital</option>
+                            <option value="Constancia y Notas">Notas Certificadas</option>
+                            <option value="Pasantías">Pasantías Industriales de 480h</option>
+                            <option value="Otro">Otro Asunto</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom: 18px;">
+                        <label class="input-label-pro">Mensaje Detallado <span class="req">*</span></label>
+                        <textarea name="mensaje" rows="4" class="form-input-pro" placeholder="Escriba su consulta..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-cta-gold" style="width: 100%; justify-content: center; border: none; cursor: pointer;">
+                        <i class="fa-solid fa-envelope"></i> Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer-cyber">
+    <div class="footer-bottom-cyber">
+        &copy; 2026 Escuela Técnica Industrial Capitán Anselmo Belloso • Todos los derechos reservados.
+    </div>
 </footer>
 
+<script src="js/main.js"></script>
 </body>
 </html>

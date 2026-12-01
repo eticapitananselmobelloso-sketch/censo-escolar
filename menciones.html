@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oferta Curricular y Pensum Oficial • E.T.I. Capitán Anselmo Belloso</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <style>
+        .filter-nav-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+            justify-content: center;
+        }
+        .filter-btn-tech {
+            background: #ffffff;
+            border: 2px solid var(--slate-300);
+            color: var(--primary-blue);
+            padding: 10px 22px;
+            border-radius: var(--radius-full);
+            font-weight: 800;
+            font-size: 13.5px;
+            cursor: pointer;
+            transition: all 0.25s var(--ease-spring);
+        }
+        .filter-btn-tech:hover, .filter-btn-tech.active {
+            background: var(--primary-blue);
+            color: #ffffff;
+            border-color: var(--primary-blue);
+            box-shadow: 0 4px 15px rgba(11, 37, 69, 0.25);
+        }
+        .mencion-hero-banner {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: var(--slate-50);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--slate-200);
+        }
+        .mencion-hero-banner img {
+            width: 240px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .pensum-year-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+        .year-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .year-card h4 {
+            color: var(--amber-warm);
+            font-size: 15px;
+            border-bottom: 2px solid var(--amber-warm);
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+        }
+        .year-card ul {
+            list-style: none;
+            padding-left: 0;
+            font-size: 13.5px;
+            color: var(--slate-700);
+        }
+        .year-card li {
+            padding: 4px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .year-card li::before {
+            content: "⚙️";
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- BARRA TOP -->
+<div class="top-bar-tech">
+    <div class="top-bar-inner">
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <span><i class="fa-solid fa-location-dot" style="color: #f59e0b;"></i> San Francisco, Edo. Zulia - Venezuela</span>
+            <span><i class="fa-solid fa-graduation-cap" style="color: #38bdf8;"></i> Oferta Técnica Robinsoniana de 6 Años</span>
+        </div>
+        <div>
+            <span class="top-bar-badge-live"><span class="pulse-circle"></span> 9 Menciones Industriales Habilitadas</span>
+        </div>
+    </div>
+</div>
+
+<!-- CABECERA -->
+<header class="site-header-cyber">
+    <div class="header-wrapper-tech">
+        <div class="header-brand-block">
+            <img src="logo.jpg" alt="Logo" class="logo-glowing">
+            <div class="header-texts">
+                <h1>Catálogo Curricular y <span class="gold">Pensum Oficial</span></h1>
+                <p>Escuela Técnica Industrial Capitán Anselmo Belloso • Planes de Estudio 1° a 6° Año</p>
+            </div>
+        </div>
+        <div>
+            <a href="censo.html" class="btn-cta-gold"><i class="fa-solid fa-pen-nib"></i> Ir al Censo Escolar</a>
+        </div>
+    </div>
+</header>
+
+<!-- NAVBAR -->
+<nav class="site-nav-glass">
+    <div class="nav-container-tech">
+        <ul class="nav-links-tech">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li><a href="censo.html" class="btn-nav-censo-glow"><i class="fa-solid fa-file-pen"></i> Realizar Censo</a></li>
+            <li><a href="menciones.html" class="active"><i class="fa-solid fa-gears"></i> Menciones & Pensum</a></li>
+            <li><a href="portal_consulta.html"><i class="fa-solid fa-id-card"></i> Carnet & Consulta</a></li>
+            <li><a href="noticias.html"><i class="fa-solid fa-newspaper"></i> Cartelera</a></li>
+            <li><a href="direccion.html"><i class="fa-solid fa-sitemap"></i> Dirección</a></li>
+            <li><a href="contacto.html"><i class="fa-solid fa-headset"></i> Contacto</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="main-wrapper-tech">
+    <div class="content-card-tech">
+        <div style="margin-bottom: 25px;">
+            <span class="section-badge-tech">Estructura Curricular</span>
+            <h2 class="section-title-tech">Planes de Estudio de las 9 Menciones Técnicas</h2>
+            <p class="section-desc-tech">
+                El pensum abarca el <strong>Ciclo Básico Técnico (1° a 3° año)</strong> con rotación de talleres fundamentales, y el <strong>Ciclo Profesional Especializado (4°, 5° y 6° año)</strong> con 480 horas de pasantías industriales en el sector productivo nacional.
+            </p>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="filter-nav-bar">
+            <button class="filter-btn-tech active" data-filter="all">Todas las Menciones (9)</button>
+            <button class="filter-btn-tech" data-filter="transporte">Transporte (2)</button>
+            <button class="filter-btn-tech" data-filter="industrial">Industrial (4)</button>
+            <button class="filter-btn-tech" data-filter="hidrocarburos">Hidrocarburos (2)</button>
+            <button class="filter-btn-tech" data-filter="agro">Agroalimentaria (1)</button>
+        </div>
+
+        <!-- 1. TRANSPORTE MULTIMODAL -->
+        <div class="content-card-tech item-mencion transporte" id="multimodal" style="border-left: 6px solid #d97706;">
+            <div class="mencion-hero-banner">
+                <img src="img/menciones/multimodal.jpg" alt="Transporte Multimodal">
+                <div style="flex: 1;">
+                    <span class="tag-item-chip" style="background:#fef3c7; color:#b45309; font-weight:bold;">ESPECIALIDAD TRANSPORTE</span>
+                    <h3 style="font-size: 24px; color: #0b2545; margin: 6px 0;">Mención: Transporte Multimodal</h3>
+                    <p style="font-size: 14.5px; color: #475569;">
+                        <strong>Reseña Profesional:</strong> Capacita al estudiante en la gestión integral de terminales portuarios, aéreos y terrestres, logística de cadenas de suministro (Supply Chain), regímenes aduaneros, convenios internacionales de flete y manipulación de carga contenerizada.
+                    </p>
+                    <p style="font-size: 13.5px; color: #64748b; margin-top: 4px;">
+                        <strong>Campo de Trabajo:</strong> Puertos del Lago de Maracaibo, aeropuertos, empresas navieras, agencias de aduanas y empresas de logística intermodal.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="pensum-year-grid">
+                <div class="year-card">
+                    <h4>4° Año - Fundamentos de Transporte</h4>
+                    <ul>
+                        <li>Fundamentos de Transporte Multimodal</li>
+                        <li>Legislación y Régimen Aduanero I</li>
+                        <li>Geografía del Transporte y Rutas</li>
+                        <li>Seguridad Operativa y Carga</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>5° Año - Gestión de Terminales</h4>
+                    <ul>
+                        <li>Operaciones Portuarias y Aeroportuarias</li>
+                        <li>Legislación Tributaria II</li>
+                        <li>Gestión y Mantenimiento de Flotas</li>
+                        <li>Sistemas de Rastreo y GPS</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>6° Año - Profesionalización</h4>
+                    <ul>
+                        <li>Supply Chain y Comercio Exterior</li>
+                        <li>Proyecto Socio-Tecnológico Terminal</li>
+                        <li>Pasantías Industriales (480 horas)</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: right; margin-top: 15px;">
+                <a href="censo.html?mencion=multimodal" class="btn-cta-gold" style="padding: 8px 18px; font-size: 13px;">Inscribirse en Transporte Multimodal</a>
+            </div>
+        </div>
+
+        <!-- 2. TRANSPORTE TERRESTRE -->
+        <div class="content-card-tech item-mencion transporte" id="terrestre" style="border-left: 6px solid #d97706;">
+            <div class="mencion-hero-banner">
+                <img src="img/menciones/terrestre.jpg" alt="Transporte Terrestre">
+                <div style="flex: 1;">
+                    <span class="tag-item-chip" style="background:#fef3c7; color:#b45309; font-weight:bold;">ESPECIALIDAD TRANSPORTE</span>
+                    <h3 style="font-size: 24px; color: #0b2545; margin: 6px 0;">Mención: Transporte Terrestre</h3>
+                    <p style="font-size: 14.5px; color: #475569;">
+                        <strong>Reseña Profesional:</strong> Especialista en motores de combustión interna diésel y gasolina, inyección electrónica computarizada, transmisiones, sistemas neumáticos de frenos para carga pesada y diagnóstico por escáner automotriz.
+                    </p>
+                    <p style="font-size: 13.5px; color: #64748b; margin-top: 4px;">
+                        <strong>Campo de Trabajo:</strong> Concesionarios, flotas de transporte público y de carga, talleres de inyección y empresas de maquinaria pesada.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="pensum-year-grid">
+                <div class="year-card">
+                    <h4>4° Año - Motores y Electricidad</h4>
+                    <ul>
+                        <li>Tecnología del Motor de Combustión</li>
+                        <li>Circuitos Eléctricos del Automóvil</li>
+                        <li>Sistemas de Frenos y Dirección</li>
+                        <li>Taller Mecánico Automotriz I</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>5° Año - Inyección y Transmisión</h4>
+                    <ul>
+                        <li>Inyección Electrónica Diésel/Gasolina</li>
+                        <li>Transmisiones Automáticas y Manuales</li>
+                        <li>Diagnóstico por Escáner Computarizado</li>
+                        <li>Taller de Mantenimiento II</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>6° Año - Nuevas Tecnologías</h4>
+                    <ul>
+                        <li>Vehículos Eléctricos e Híbridos</li>
+                        <li>Proyecto Técnico Automotriz</li>
+                        <li>Pasantías Profesionales en Flotas (480h)</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: right; margin-top: 15px;">
+                <a href="censo.html?mencion=terrestre" class="btn-cta-gold" style="padding: 8px 18px; font-size: 13px;">Inscribirse en Transporte Terrestre</a>
+            </div>
+        </div>
+
+        <!-- 3. METALMECÁNICA -->
+        <div class="content-card-tech item-mencion industrial" id="metalmecanica" style="border-left: 6px solid #2563eb;">
+            <div class="mencion-hero-banner">
+                <img src="img/menciones/metalmecanica.jpg" alt="Metalmecánica">
+                <div style="flex: 1;">
+                    <span class="tag-item-chip" style="background:#e0f2fe; color:#0284c7; font-weight:bold;">ESPECIALIDAD INDUSTRIAL</span>
+                    <h3 style="font-size: 24px; color: #0b2545; margin: 6px 0;">Mención: Metalmecánica</h3>
+                    <p style="font-size: 14.5px; color: #475569;">
+                        <strong>Reseña Profesional:</strong> Formación en mecanizado por torno paralelo, fresadora universal, matricería, soldaduras industriales certificadas (TIG/MIG/SMAW), programación de maquinaria CNC y diseño mecánico por computadora (CAD/CAM).
+                    </p>
+                    <p style="font-size: 13.5px; color: #64748b; margin-top: 4px;">
+                        <strong>Campo de Trabajo:</strong> Complejos metalmecánicos, empresas petroleras, talleres de mecanizado de precisión y plantas siderúrgicas.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="pensum-year-grid">
+                <div class="year-card">
+                    <h4>4° Año - Torno y Fresa</h4>
+                    <ul>
+                        <li>Mecanizado en Torno Paralelo</li>
+                        <li>Mecanizado en Fresadora</li>
+                        <li>Dibujo Técnico Mecánico y CAD 2D</li>
+                        <li>Metrología y Ajuste Mecánico</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>5° Año - Soldadura y Matricería</h4>
+                    <ul>
+                        <li>Soldadura Avanzada (TIG/MIG/Arco)</li>
+                        <li>Matricería, Moldes y Troqueles</li>
+                        <li>Tratamientos Térmicos de Metales</li>
+                        <li>Introducción al Torno CNC</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>6° Año - Fabricación CNC</h4>
+                    <ul>
+                        <li>Programación Código G en Maquinaria CNC</li>
+                        <li>Control Dimensional y Calidad</li>
+                        <li>Pasantías Industriales en Talleres (480h)</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: right; margin-top: 15px;">
+                <a href="censo.html?mencion=metalmecanica" class="btn-cta-gold" style="padding: 8px 18px; font-size: 13px;">Inscribirse en Metalmecánica</a>
+            </div>
+        </div>
+
+        <!-- 4. ELECTRÓNICA -->
+        <div class="content-card-tech item-mencion industrial" id="electronica" style="border-left: 6px solid #2563eb;">
+            <div class="mencion-hero-banner">
+                <img src="img/menciones/electronica.jpg" alt="Electrónica Industrial">
+                <div style="flex: 1;">
+                    <span class="tag-item-chip" style="background:#e0f2fe; color:#0284c7; font-weight:bold;">ESPECIALIDAD INDUSTRIAL</span>
+                    <h3 style="font-size: 24px; color: #0b2545; margin: 6px 0;">Mención: Electrónica Industrial</h3>
+                    <p style="font-size: 14.5px; color: #475569;">
+                        <strong>Reseña Profesional:</strong> Especialista en controladores lógicos programables (PLC), microcontroladores, robótica, instrumentación y calibración de lazos de control de procesos continuos, tarjetas PCB y electrónica de potencia.
+                    </p>
+                    <p style="font-size: 13.5px; color: #64748b; margin-top: 4px;">
+                        <strong>Campo de Trabajo:</strong> Automatización en plantas petroquímicas, cementeras, empresas eléctricas, telecomunicaciones y robótica.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="pensum-year-grid">
+                <div class="year-card">
+                    <h4>4° Año - Circuitos y PCB</h4>
+                    <ul>
+                        <li>Electrónica Analógica y Digital</li>
+                        <li>Circuitos Impresos (PCB)</li>
+                        <li>Mediciones e Instrumental</li>
+                        <li>Taller de Laboratorio Electrónico</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>5° Año - PLC y Microcontroladores</h4>
+                    <ul>
+                        <li>Automatización con Controladores PLC</li>
+                        <li>Microcontroladores y Sistemas Embebidos</li>
+                        <li>Electrónica de Potencia</li>
+                        <li>Sensores e Instrumentación Industrial</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>6° Año - SCADA y Robótica</h4>
+                    <ul>
+                        <li>Sistemas SCADA y Redes Industriales</li>
+                        <li>Robótica y Servomecanismos</li>
+                        <li>Pasantías en Plantas Automatizadas (480h)</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: right; margin-top: 15px;">
+                <a href="censo.html?mencion=electronica" class="btn-cta-gold" style="padding: 8px 18px; font-size: 13px;">Inscribirse en Electrónica</a>
+            </div>
+        </div>
+
+        <!-- 5. MECÁNICA TÉRMICA -->
+        <div class="content-card-tech item-mencion industrial" id="termica" style="border-left: 6px solid #2563eb;">
+            <div class="mencion-hero-banner">
+                <img src="img/menciones/termica.jpg" alt="Mecánica Térmica">
+                <div style="flex: 1;">
+                    <span class="tag-item-chip" style="background:#e0f2fe; color:#0284c7; font-weight:bold;">ESPECIALIDAD INDUSTRIAL</span>
+                    <h3 style="font-size: 24px; color: #0b2545; margin: 6px 0;">Mención: Mecánica Térmica</h3>
+                    <p style="font-size: 14.5px; color: #475569;">
+                        <strong>Reseña Profesional:</strong> Domina los ciclos termodinámicos de refrigeración comercial e industrial, acondicionamiento de aire central (HVAC/Chillers), calderas y plantas generadoras de vapor, cálculos de carga térmica y ductería.
+                    </p>
+                    <p style="font-size: 13.5px; color: #64748b; margin-top: 4px;">
+                        <strong>Campo de Trabajo:</strong> Plantas de alimentos, centros hospitalarios, plantas procesadoras de gas, industrias lácteas y empresas de climatización.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="pensum-year-grid">
+                <div class="year-card">
+                    <h4>4° Año - Termodinámica y Frío</h4>
+                    <ul>
+                        <li>Termodinámica y Psicrometría</li>
+                        <li>Ciclo de Refrigeración Mecánica</li>
+                        <li>Compresores y Evaporadores</li>
+                        <li>Soldadura de Cobre (Oxigas)</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>5° Año - HVAC y Calderas</h4>
+                    <ul>
+                        <li>Sistemas de Aire Acondicionado Central</li>
+                        <li>Refrigeración Industrial (Amoníaco)</li>
+                        <li>Calderas y Generadores de Vapor</li>
+                        <li>Controles Electrónicos de Frío</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>6° Año - Eficiencia Energética</h4>
+                    <ul>
+                        <li>Mantenimiento Predictivo en Térmica</li>
+                        <li>Refrigerantes Ecológicos y Ahorro</li>
+                        <li>Pasantías Industriales en HVAC (480h)</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: right; margin-top: 15px;">
+                <a href="censo.html?mencion=termica" class="btn-cta-gold" style="padding: 8px 18px; font-size: 13px;">Inscribirse en Mecánica Térmica</a>
+            </div>
+        </div>
+
+        <!-- 6. QUÍMICA INDUSTRIAL -->
+        <div class="content-card-tech item-mencion industrial" id="quimica" style="border-left: 6px solid #2563eb;">
+            <div class="mencion-hero-banner">
+                <img src="img/menciones/quimica.jpg" alt="Química Industrial">
+                <div style="flex: 1;">
+                    <span class="tag-item-chip" style="background:#e0f2fe; color:#0284c7; font-weight:bold;">ESPECIALIDAD INDUSTRIAL</span>
+                    <h3 style="font-size: 24px; color: #0b2545; margin: 6px 0;">Mención: Química Industrial</h3>
+                    <p style="font-size: 14.5px; color: #475569;">
+                        <strong>Reseña Profesional:</strong> Capacitado en análisis cuantitativo y cualitativo en laboratorios, operaciones unitarias de procesos químicos (destilación, secado, filtración), control de calidad bromatológico y tratamiento de aguas residuales e industriales.
+                    </p>
+                    <p style="font-size: 13.5px; color: #64748b; margin-top: 4px;">
+                        <strong>Campo de Trabajo:</strong> Laboratorios físico-químicos, plantas farmacéuticas, petroquímica, polímeros y empresas de tratamiento de aguas.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="pensum-year-grid">
+                <div class="year-card">
+                    <h4>4° Año - Química Analítica</h4>
+                    <ul>
+                        <li>Química Analítica Cuantitativa</li>
+                        <li>Química Orgánica Industrial</li>
+                        <li>Técnicas de Laboratorio</li>
+                        <li>Seguridad e Higiene Química</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>5° Año - Operaciones Unitarias</h4>
+                    <ul>
+                        <li>Operaciones Unitarias I y II</li>
+                        <li>Análisis Instrumental</li>
+                        <li>Tratamiento de Aguas Industriales</li>
+                        <li>Control Estadístico de Calidad</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>6° Año - Procesos Químicos</h4>
+                    <ul>
+                        <li>Simulación de Procesos Químicos</li>
+                        <li>Gestión Ambiental e ISO 14001</li>
+                        <li>Pasantías en Laboratorios Químicos (480h)</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: right; margin-top: 15px;">
+                <a href="censo.html?mencion=quimica" class="btn-cta-gold" style="padding: 8px 18px; font-size: 13px;">Inscribirse en Química Industrial</a>
+            </div>
+        </div>
+
+        <!-- 7. REFINACIÓN Y PETROQUÍMICA -->
+        <div class="content-card-tech item-mencion hidrocarburos" id="refinacion" style="border-left: 6px solid #dc2626;">
+            <div class="mencion-hero-banner">
+                <img src="img/menciones/refinacion.jpg" alt="Refinación y Petroquímica">
+                <div style="flex: 1;">
+                    <span class="tag-item-chip" style="background:#fee2e2; color:#dc2626; font-weight:bold;">ESPECIALIDAD HIDROCARBUROS</span>
+                    <h3 style="font-size: 24px; color: #0b2545; margin: 6px 0;">Mención: Refinación y Petroquímica</h3>
+                    <p style="font-size: 14.5px; color: #475569;">
+                        <strong>Reseña Profesional:</strong> Especialista en procesos de refinación de crudos, destilación atmosférica y al vacío, craqueo catalítico, síntesis de plásticos, polietileno, fertilizantes y seguridad operacional petrolera (SIAHO).
+                    </p>
+                    <p style="font-size: 13.5px; color: #64748b; margin-top: 4px;">
+                        <strong>Campo de Trabajo:</strong> Complejos refinadores, plantas petroquímicas (El Tablazo), plantas de plásticos y derivados del petróleo.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="pensum-year-grid">
+                <div class="year-card">
+                    <h4>4° Año - Crudos y Tuberías</h4>
+                    <ul>
+                        <li>Caracterización de Crudos Zulianos</li>
+                        <li>Diagramas P&ID y Tuberías</li>
+                        <li>Termodinámica de Hidrocarburos</li>
+                        <li>Seguridad Operacional SIAHO</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>5° Año - Refinación y Craqueo</h4>
+                    <ul>
+                        <li>Destilación Atmosférica y al Vacío</li>
+                        <li>Craqueo Catalítico y Alquilación</li>
+                        <li>Plantas de Olefinas y Polímeros</li>
+                        <li>Instrumentación en Refinerías</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>6° Año - Plantas Petroquímicas</h4>
+                    <ul>
+                        <li>Fraccionamiento de GLP y Gas</li>
+                        <li>Manejo de Emergencias Industriales</li>
+                        <li>Pasantías en Complejos Petroquímicos (480h)</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: right; margin-top: 15px;">
+                <a href="censo.html?mencion=refinacion" class="btn-cta-gold" style="padding: 8px 18px; font-size: 13px;">Inscribirse en Refinación</a>
+            </div>
+        </div>
+
+        <!-- 8. PETRÓLEO Y GAS -->
+        <div class="content-card-tech item-mencion hidrocarburos" id="petroleo" style="border-left: 6px solid #dc2626;">
+            <div class="mencion-hero-banner">
+                <img src="img/menciones/petroleo.jpg" alt="Petróleo y Gas">
+                <div style="flex: 1;">
+                    <span class="tag-item-chip" style="background:#fee2e2; color:#dc2626; font-weight:bold;">ESPECIALIDAD HIDROCARBUROS</span>
+                    <h3 style="font-size: 24px; color: #0b2545; margin: 6px 0;">Mención: Petróleo y Gas</h3>
+                    <p style="font-size: 14.5px; color: #475569;">
+                        <strong>Reseña Profesional:</strong> Técnico experto en operaciones de perforación y reacondicionamiento de pozos, fluidos de perforación, estaciones de flujo, levantamiento artificial por gas o bombeo y compresión de gas natural.
+                    </p>
+                    <p style="font-size: 13.5px; color: #64748b; margin-top: 4px;">
+                        <strong>Campo de Trabajo:</strong> Campos petroleros del Lago y Costa Oriental, taladros de perforación, plantas compresoras de gas y gasoductos.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="pensum-year-grid">
+                <div class="year-card">
+                    <h4>4° Año - Geología y Perforación</h4>
+                    <ul>
+                        <li>Geología del Petróleo y Yacimientos</li>
+                        <li>Fluidos de Perforación y Lodos</li>
+                        <li>Equipos de Taladro y Brocas</li>
+                        <li>Seguridad Petrolera de Campo</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>5° Año - Producción y Pozos</h4>
+                    <ul>
+                        <li>Completación de Pozos</li>
+                        <li>Levantamiento Artificial (LAG / BES)</li>
+                        <li>Estaciones de Flujo y Separadores</li>
+                        <li>Compresión y Medición de Gas</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>6° Año - Manejo de Yacimientos</h4>
+                    <ul>
+                        <li>Recuperación Secundaria y Mejoramiento</li>
+                        <li>Fiscalización en Tanques</li>
+                        <li>Pasantías en Campos Petroleros (480h)</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: right; margin-top: 15px;">
+                <a href="censo.html?mencion=petroleo" class="btn-cta-gold" style="padding: 8px 18px; font-size: 13px;">Inscribirse en Petróleo y Gas</a>
+            </div>
+        </div>
+
+        <!-- 9. TECNOLOGÍA DE ALIMENTOS -->
+        <div class="content-card-tech item-mencion agro" id="alimentos" style="border-left: 6px solid #16a34a;">
+            <div class="mencion-hero-banner">
+                <img src="img/menciones/alimentos.jpg" alt="Tecnología de Alimentos">
+                <div style="flex: 1;">
+                    <span class="tag-item-chip" style="background:#dcfce7; color:#15803d; font-weight:bold;">ESPECIALIDAD AGROPECUARIA</span>
+                    <h3 style="font-size: 24px; color: #0b2545; margin: 6px 0;">Mención: Tecnología de los Alimentos</h3>
+                    <p style="font-size: 14.5px; color: #475569;">
+                        <strong>Reseña Profesional:</strong> Transforma materias primas agrícolas y pecuarias, dominando el procesamiento de lácteos, embutidos, cereales, análisis bromatológico, microbiología de alimentos y normas internacionales de inocuidad HACCP.
+                    </p>
+                    <p style="font-size: 13.5px; color: #64748b; margin-top: 4px;">
+                        <strong>Campo de Trabajo:</strong> Plantas procesadoras de lácteos y queseras, frigoríficos, industrias de bebidas y laboratorios bromatológicos.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="pensum-year-grid">
+                <div class="year-card">
+                    <h4>4° Año - Buenas Prácticas</h4>
+                    <ul>
+                        <li>Bioquímica de Alimentos</li>
+                        <li>Microbiología de Medios de Cultivo</li>
+                        <li>Buenas Prácticas de Manufactura (BPM)</li>
+                        <li>Conservación por Frío y Calor</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>5° Año - Lácteos y Cárnicos</h4>
+                    <ul>
+                        <li>Tecnología de Quesos y Derivados</li>
+                        <li>Procesamiento Cárnico y Embutidos</li>
+                        <li>Análisis Bromatológico</li>
+                        <li>Sistemas de Inocuidad HACCP</li>
+                    </ul>
+                </div>
+                <div class="year-card">
+                    <h4>6° Año - Innovación Agroalimentaria</h4>
+                    <ul>
+                        <li>Tecnología de Empaque y Conservas</li>
+                        <li>Desarrollo de Nuevos Alimentos</li>
+                        <li>Pasantías en Plantas Agroalimentarias (480h)</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: right; margin-top: 15px;">
+                <a href="censo.html?mencion=alimentos" class="btn-cta-gold" style="padding: 8px 18px; font-size: 13px;">Inscribirse en Alimentos</a>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer-cyber">
+    <div class="footer-cyber-grid">
+        <div class="footer-cyber-widget">
+            <h4>E.T.I. Capitán Anselmo Belloso</h4>
+            <p>Educación técnica de calidad y excelencia productiva para Venezuela.</p>
+        </div>
+        <div class="footer-cyber-widget">
+            <h4>Navegación</h4>
+            <ul class="footer-nav-list">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="censo.html">Censo Escolar</a></li>
+                <li><a href="portal_consulta.html">Carnet Digital</a></li>
+            </ul>
+        </div>
+        <div class="footer-cyber-widget">
+            <h4>Sede</h4>
+            <p>Avenida Principal, San Francisco, Estado Zulia, Venezuela.</p>
+        </div>
+    </div>
+    <div class="footer-bottom-cyber">
+        &copy; 2026 E.T.I. Capitán Anselmo Belloso • Todos los derechos reservados.
+    </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const filterBtns = document.querySelectorAll(".filter-btn-tech");
+    const items = document.querySelectorAll(".item-mencion");
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            filterBtns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            const fil = btn.getAttribute("data-filter");
+
+            items.forEach(it => {
+                if (fil === "all" || it.classList.contains(fil)) {
+                    it.style.display = "block";
+                } else {
+                    it.style.display = "none";
+                }
+            });
+        });
+    });
+});
+</script>
+</body>
+</html>

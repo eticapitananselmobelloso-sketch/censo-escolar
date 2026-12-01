@@ -3,103 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E.T.I. Capitán Anselmo Belloso - Noticias</title>
-    <style>
-        :root {
-            --color-primario: #1e3a8a; /* Azul insignia */
-            --color-secundario: #d97706; /* Naranja/Oro logo */
-            --color-fondo: #f8fafc;
-        }
-
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: var(--color-fondo); color: #333; line-height: 1.6; }
-
-        /* Cabecera profesional */
-        header { 
-            background: linear-gradient(135deg, var(--color-primario) 0%, #0f172a 100%); 
-            color: white; 
-            padding: 40px 20px; 
-            text-align: center;
-        }
-        .logo-header { width: 120px; height: 120px; object-fit: contain; margin-bottom: 15px; border: 3px solid white; border-radius: 50%; padding: 5px; background: white; }
-        h1 { margin: 0; font-size: 32px; letter-spacing: -0.5px; }
-        p.subtitulo { margin: 5px 0 0 0; color: #cbd5e1; font-size: 16px; font-weight: 300; }
-
-        /* Menú elegante */
-        nav { 
-            background-color: white; 
-            text-align: center; 
-            padding: 15px 0;
-            position: sticky; top: 0;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-            z-index: 100;
-        }
-        nav a { 
-            margin: 0 15px; text-decoration: none; font-weight: 700; color: var(--color-primario);
-            font-size: 14px; text-transform: uppercase; transition: color 0.3s;
-        }
-        nav a:hover, nav a.active { color: var(--color-secundario); border-bottom: 2px solid var(--color-secundario); padding-bottom: 4px; }
-
-        .container { max-width: 850px; margin: 40px auto; background: white; padding: 50px; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
-        h2 { color: var(--color-primario); border-left: 5px solid var(--color-secundario); padding-left: 15px; margin-bottom: 25px; }
-        
-        /* Tarjetas de noticias actualizadas */
-        .noticia-card {
-            background-color: #f8fafc;
-            padding: 25px;
-            margin-bottom: 25px;
-            border-radius: 8px;
-            border-left: 4px solid var(--color-secundario);
-            transition: transform 0.2s;
-        }
-        .noticia-card:hover { transform: translateX(5px); }
-        .noticia-fecha { font-size: 13px; color: var(--color-secundario); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-        .noticia-card h3 { margin: 8px 0 12px 0; color: var(--color-primario); font-size: 20px; }
-        
-        footer { text-align: center; padding: 40px; font-size: 14px; color: #64748b; }
-    </style>
+    <title>Cartelera Informativa Digital • E.T.I. Capitán Anselmo Belloso</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
-<header>
-    <img src="logo.jpg" alt="Logo ETI" class="logo-header">
-    <h1>E.T.I. Capitán Anselmo Belloso</h1>
-    <p class="subtitulo">Centro de Control de Estudio e Información</p>
-</header>
-
-<nav>
-    <a href="index.html">Inicio</a>
-    <a href="censo.html">Censo</a>
-    <a href="noticias.html" class="active">Noticias</a>
-    <a href="direccion.html">Dirección</a>
-    <a href="contacto.html">Contacto</a>
-</nav>
-
-<div class="container">
-    <h2>Cartelera Informativa Virtual</h2>
-    <p>Mantente al día con los eventos, comunicados y logros más recientes de nuestra comunidad estudiantil.</p>
-    
-    <div class="noticia-card">
-        <span class="noticia-fecha">26 de Junio de 2026</span>
-        <h3>Inicio del Proceso de Registro para el Censo Escolar</h3>
-        <p>Se informa a toda la comunidad de la E.T.I. Capitán Anselmo Belloso que ya se encuentra disponible en este portal el módulo de censo estudiantil. Invitamos a los representantes a registrar los datos de los alumnos para optimizar los procesos de Control de Estudio.</p>
-    </div>
-
-    <div class="noticia-card">
-        <span class="noticia-fecha">15 de Junio de 2026</span>
-        <h3>Mantenimiento Técnico y Recuperación de Talleres</h3>
-        <p>Gracias al esfuerzo conjunto del personal administrativo, obrero y estudiantes de las menciones técnicas, se llevó a cabo una jornada exitosa de mantenimiento preventivo en las maquinarias y herramientas de los talleres mecánicos y eléctricos.</p>
-    </div>
-
-    <div class="noticia-card">
-        <span class="noticia-fecha">05 de Junio de 2026</span>
-        <h3>Entrega de Proyectos Socio-Tecnológicos</h3>
-        <p>Felicitamos a los estudiantes de último año por la excelente defensa de sus proyectos industriales de fin de curso. Una vez más demostraron el alto nivel académico y el compromiso social que caracteriza a los egresados de nuestra institución.</p>
+<div class="top-bar-tech">
+    <div class="top-bar-inner">
+        <div>
+            <span><i class="fa-solid fa-bullhorn" style="color: #f59e0b;"></i> Canal de Comunicados y Cartelera Escolar</span>
+        </div>
+        <div>
+            <span class="top-bar-badge-live"><span class="pulse-circle"></span> Actualizado Noviembre 2026</span>
+        </div>
     </div>
 </div>
 
-<footer>
-    &copy; 2026 E.T.I. Capitán Anselmo Belloso | Todos los derechos reservados.
+<header class="site-header-cyber">
+    <div class="header-wrapper-tech">
+        <div class="header-brand-block">
+            <img src="logo.jpg" alt="Logo" class="logo-glowing">
+            <div class="header-texts">
+                <h1>Cartelera Informativa <span class="gold">Digital</span></h1>
+                <p>Noticias Oficiales, Actividades en Talleres y Cronogramas de Evaluación</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<nav class="site-nav-glass">
+    <div class="nav-container-tech">
+        <ul class="nav-links-tech">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li><a href="censo.html" class="btn-nav-censo-glow"><i class="fa-solid fa-file-pen"></i> Realizar Censo</a></li>
+            <li><a href="menciones.html"><i class="fa-solid fa-gears"></i> Menciones & Pensum</a></li>
+            <li><a href="portal_consulta.html"><i class="fa-solid fa-id-card"></i> Carnet & Consulta</a></li>
+            <li><a href="noticias.html" class="active"><i class="fa-solid fa-newspaper"></i> Cartelera</a></li>
+            <li><a href="direccion.html"><i class="fa-solid fa-sitemap"></i> Dirección</a></li>
+            <li><a href="contacto.html"><i class="fa-solid fa-headset"></i> Contacto</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="main-wrapper-tech">
+    <div class="content-card-tech">
+        <div style="margin-bottom: 30px;">
+            <span class="section-badge-tech">Actualidad Etiana</span>
+            <h2 class="section-title-tech">Avisos y Eventos Académicos 2026-2027</h2>
+            <p class="section-desc-tech">Comunicación oficial para estudiantes, representantes y claustro docente de 65 profesores.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px;">
+            
+            <article class="card-mencion-hd">
+                <div class="mencion-image-box">
+                    <img src="img/campus/fachada.jpg" alt="Censo Escolar">
+                    <span class="mencion-badge-tag tag-transporte">Control de Estudio</span>
+                </div>
+                <div class="mencion-info-body">
+                    <h3>Apertura del Censo Escolar Digital</h3>
+                    <p>El sistema digital de admisión institucional ya se encuentra operativo para recibir solicitudes a las 9 menciones. Los aspirantes aprobados recibirán la citación por correo.</p>
+                </div>
+            </article>
+
+            <article class="card-mencion-hd">
+                <div class="mencion-image-box">
+                    <img src="img/campus/talleres.jpg" alt="Talleres Industriales">
+                    <span class="mencion-badge-tag tag-industrial">Talleres Técnicos</span>
+                </div>
+                <div class="mencion-info-body">
+                    <h3>Mantenimiento y Calibración de Maquinarias</h3>
+                    <p>Culminó con éxito la puesta a punto de los tornos, fresadoras universales y tableros PLC para las prácticas formativas del nuevo año lectivo.</p>
+                </div>
+            </article>
+
+            <article class="card-mencion-hd">
+                <div class="mencion-image-box">
+                    <img src="img/campus/estudiantes.jpg" alt="Pasantías">
+                    <span class="mencion-badge-tag tag-hidrocarburos">Pasantías 480h</span>
+                </div>
+                <div class="mencion-info-body">
+                    <h3>Convenios con el Parque Industrial Zuliano</h3>
+                    <p>Se renovaron alianzas estratégicas para que nuestros técnicos de 6° año realicen sus 480 horas de pasantías en complejos petroquímicos y de alimentos.</p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer-cyber">
+    <div class="footer-bottom-cyber">
+        &copy; 2026 Escuela Técnica Industrial Capitán Anselmo Belloso • Todos los derechos reservados.
+    </div>
 </footer>
 
+<script src="js/main.js"></script>
 </body>
 </html>

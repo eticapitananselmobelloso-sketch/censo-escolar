@@ -3,103 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E.T.I. Capitán Anselmo Belloso - Dirección</title>
-    <style>
-        :root {
-            --color-primario: #1e3a8a; /* Azul insignia */
-            --color-secundario: #d97706; /* Naranja/Oro logo */
-            --color-fondo: #f8fafc;
-        }
-
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: var(--color-fondo); color: #333; line-height: 1.6; }
-
-        /* Cabecera profesional con logo central */
-        header { 
-            background: linear-gradient(135deg, var(--color-primario) 0%, #0f172a 100%); 
-            color: white; 
-            padding: 40px 20px; 
-            text-align: center;
-        }
-        .logo-header { width: 120px; height: 120px; object-fit: contain; margin-bottom: 15px; border: 3px solid white; border-radius: 50%; padding: 5px; background: white; }
-        h1 { margin: 0; font-size: 32px; letter-spacing: -0.5px; }
-        p.subtitulo { margin: 5px 0 0 0; color: #cbd5e1; font-size: 16px; font-weight: 300; }
-
-        /* Menú elegante */
-        nav { 
-            background-color: white; 
-            text-align: center; 
-            padding: 15px 0;
-            position: sticky; top: 0;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-            z-index: 100;
-        }
-        nav a { 
-            margin: 0 15px; text-decoration: none; font-weight: 700; color: var(--color-primario);
-            font-size: 14px; text-transform: uppercase; transition: color 0.3s;
-        }
-        nav a:hover, nav a.active { color: var(--color-secundario); border-bottom: 2px solid var(--color-secundario); padding-bottom: 4px; }
-
-        .container { max-width: 850px; margin: 40px auto; background: white; padding: 50px; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
-        h2 { color: var(--color-primario); border-left: 5px solid var(--color-secundario); padding-left: 15px; margin-bottom: 25px; }
-        
-        .organigrama {
-            background-color: #f1f5f9;
-            padding: 20px;
-            border-left: 4px solid var(--color-primario);
-            margin-bottom: 20px;
-            border-radius: 0 8px 8px 0;
-            transition: transform 0.2s;
-        }
-        .organigrama:hover { transform: translateX(5px); }
-        .organigrama strong { color: var(--color-primario); display: block; font-size: 18px; margin-bottom: 5px; }
-        
-        footer { text-align: center; padding: 40px; font-size: 14px; color: #64748b; }
-    </style>
+    <title>Estructura Directiva • E.T.I. Capitán Anselmo Belloso</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
-<header>
-    <img src="logo.jpg" alt="Logo ETI" class="logo-header">
-    <h1>E.T.I. Capitán Anselmo Belloso</h1>
-    <p class="subtitulo">Centro de Control de Estudio e Información</p>
-</header>
-
-<nav>
-    <a href="index.html">Inicio</a>
-    <a href="censo.html">Censo</a>
-    <a href="noticias.html">Noticias</a>
-    <a href="direccion.html" class="active">Dirección</a>
-    <a href="contacto.html">Contacto</a>
-</nav>
-
-<div class="container">
-    <h2>Equipo Directivo</h2>
-    <p>El personal directivo de la Escuela Técnica Industrial Robinsoniana "Capitán Anselmo Belloso" vela por el correcto funcionamiento académico, administrativo y disciplinario de la institución, manteniendo en alto los valores de la educación técnica.</p>
-    
-    <div class="organigrama">
-        <strong>Dirección General:</strong>
-        Responsable de la planificación institucional y la vinculación con las zonas educativas.
-    </div>
-
-    <div class="organigrama">
-        <strong>Subdirección Académica:</strong>
-        Coordinación de los planes de estudio, asignaturas técnicas, talleres y evaluaciones de las distintas especialidades.
-    </div>
-
-    <div class="organigrama">
-        <strong>Subdirección Administrativa:</strong>
-        Gestión del talento humano, mantenimiento de la infraestructura de los talleres e inventario de materiales.
-    </div>
-
-    <div class="organigrama">
-        <strong>Control de Estudio:</strong>
-        Resguardo de expedientes, registro de calificaciones, inscripciones y emisión de documentos oficiales.
+<div class="top-bar-tech">
+    <div class="top-bar-inner">
+        <div>
+            <span><i class="fa-solid fa-sitemap" style="color: #f59e0b;"></i> Organigrama y Jefaturas Departamentales</span>
+        </div>
+        <div>
+            <span class="top-bar-badge-live"><span class="pulse-circle"></span> Claustro Docente de 65 Profesores</span>
+        </div>
     </div>
 </div>
 
-<footer>
-    &copy; 2026 E.T.I. Capitán Anselmo Belloso | Todos los derechos reservados.
+<header class="site-header-cyber">
+    <div class="header-wrapper-tech">
+        <div class="header-brand-block">
+            <img src="logo.jpg" alt="Logo" class="logo-glowing">
+            <div class="header-texts">
+                <h1>Gobierno Escolar y <span class="gold">Coordinaciones</span></h1>
+                <p>E.T.I. Capitán Anselmo Belloso • Liderazgo Pedagógico, Técnico y de Control de Estudio</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<nav class="site-nav-glass">
+    <div class="nav-container-tech">
+        <ul class="nav-links-tech">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li><a href="censo.html" class="btn-nav-censo-glow"><i class="fa-solid fa-file-pen"></i> Realizar Censo</a></li>
+            <li><a href="menciones.html"><i class="fa-solid fa-gears"></i> Menciones & Pensum</a></li>
+            <li><a href="portal_consulta.html"><i class="fa-solid fa-id-card"></i> Carnet & Consulta</a></li>
+            <li><a href="noticias.html"><i class="fa-solid fa-newspaper"></i> Cartelera</a></li>
+            <li><a href="direccion.html" class="active"><i class="fa-solid fa-sitemap"></i> Dirección</a></li>
+            <li><a href="contacto.html"><i class="fa-solid fa-headset"></i> Contacto</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="main-wrapper-tech">
+    <div class="content-card-tech">
+        <div style="margin-bottom: 25px;">
+            <span class="section-badge-tech">Estructura Organizacional</span>
+            <h2 class="section-title-tech">Departamentos y Jefaturas Técnicas</h2>
+            <p class="section-desc-tech">Articulación permanente entre el Ministerio de Educación, la Zona Educativa Zulia y el aparato socio-productivo.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+            <div style="background: var(--slate-50); border-left: 6px solid #0b2545; border-radius: 8px; padding: 22px; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <h3 style="color: #0b2545; font-size: 17px; margin-bottom: 6px;"><i class="fa-solid fa-landmark"></i> Dirección General del Plantel</h3>
+                <p style="font-size: 14px; color: #64748b;">Máxima autoridad pedagógica y administrativa. Relaciones institucionales y convenios con el sector industrial.</p>
+            </div>
+
+            <div style="background: var(--slate-50); border-left: 6px solid #d97706; border-radius: 8px; padding: 22px; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <h3 style="color: #d97706; font-size: 17px; margin-bottom: 6px;"><i class="fa-solid fa-gears"></i> Subdirección Técnica y Jefatura de Talleres</h3>
+                <p style="font-size: 14px; color: #64748b;">Supervisión de los talleres de Metalmecánica, Electrónica, Térmica, Química, Petróleo, Alimentos y pasantías de 480h.</p>
+            </div>
+
+            <div style="background: var(--slate-50); border-left: 6px solid #2563eb; border-radius: 8px; padding: 22px; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <h3 style="color: #2563eb; font-size: 17px; margin-bottom: 6px;"><i class="fa-solid fa-folder-open"></i> Control de Estudio y Evaluación</h3>
+                <p style="font-size: 14px; color: #64748b;">Custodia de expedientes de 1.932 plazas de alumnos, sincronización del censo digital y carnetización con QR.</p>
+            </div>
+
+            <div style="background: var(--slate-50); border-left: 6px solid #10b981; border-radius: 8px; padding: 22px; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <h3 style="color: #10b981; font-size: 17px; margin-bottom: 6px;"><i class="fa-solid fa-handshake"></i> Bienestar Estudiantil y Orientación</h3>
+                <p style="font-size: 14px; color: #64748b;">Atención psico-pedagógica a estudiantes y familias, orientación vocacional para la selección de menciones.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer-cyber">
+    <div class="footer-bottom-cyber">
+        &copy; 2026 Escuela Técnica Industrial Capitán Anselmo Belloso • Todos los derechos reservados.
+    </div>
 </footer>
 
+<script src="js/main.js"></script>
 </body>
 </html>

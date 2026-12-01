@@ -1,129 +1,477 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E.T.I. Capitán Anselmo Belloso - Inicio</title>
-    <style>
-        :root {
-            --color-primario: #1e3a8a; /* Azul insignia */
-            --color-secundario: #d97706; /* Naranja/Oro logo */
-            --color-fondo: #f8fafc;
-        }
-
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: var(--color-fondo); color: #333; line-height: 1.6; }
-
-        /* Cabecera profesional */
-        header { 
-            background: linear-gradient(135deg, var(--color-primario) 0%, #0f172a 100%); 
-            color: white; 
-            padding: 40px 20px; 
-            text-align: center;
-        }
-        .logo-header { width: 120px; height: 120px; object-fit: contain; margin-bottom: 15px; border: 3px solid white; border-radius: 50%; padding: 5px; background: white; }
-        h1 { margin: 0; font-size: 32px; letter-spacing: -0.5px; }
-        p.subtitulo { margin: 5px 0 0 0; color: #cbd5e1; font-size: 16px; font-weight: 300; }
-
-        /* Menú elegante */
-        nav { 
-            background-color: white; 
-            text-align: center; 
-            padding: 15px 0;
-            position: sticky; top: 0;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-            z-index: 100;
-        }
-        nav a { 
-            margin: 0 15px; text-decoration: none; font-weight: 700; color: var(--color-primario);
-            font-size: 14px; text-transform: uppercase; transition: color 0.3s;
-        }
-        nav a:hover, nav a.active { color: var(--color-secundario); border-bottom: 2px solid var(--color-secundario); padding-bottom: 4px; }
-
-        .container { max-width: 850px; margin: 40px auto; background: white; padding: 50px; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); text-align: justify; }
-        h2 { color: var(--color-primario); border-left: 5px solid var(--color-secundario); padding-left: 15px; margin-top: 40px; }
-        
-        footer { text-align: center; padding: 40px; font-size: 14px; color: #64748b; }
-        ul { padding-left: 20px; margin: 15px 0; }
-        li { margin-bottom: 8px; }
-    </style>
+    <title>E.T.I. Capitán Anselmo Belloso | Portal Institucional Oficial</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Estilos Hipertecnológicos -->
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
-<header>
-    <img src="logo.jpg" alt="Logo ETI" class="logo-header">
-    <h1>E.T.I. Capitán Anselmo Belloso</h1>
-    <p class="subtitulo">Centro de Control de Estudio e Información</p>
-</header>
-
-<nav>
-    <a href="index.html" class="active">Inicio</a>
-    <a href="censo.html">Censo</a>
-    <a href="noticias.html">Noticias</a>
-    <a href="direccion.html">Dirección</a>
-    <a href="contacto.html">Contacto</a>
-</nav>
-
-<div class="container">
-    <h2>Misión</h2>
-    <p>Participar activamente en los cambios sociales que están realizándose a nivel nacional, preparando a nuestros estudiantes de acuerdo al Desarrollo Tecnológico Endógeno, como mano de obra calificada empleables en la línea de producción en los sectores empresariales y capaces de convertirse en futuros microempresarios que lideren el mercado industrial del futuro.</p>
-
-    <h2>Visión</h2>
-    <p>Brindar una formación integral para los jóvenes y adolescentes con vocación, aptitud, intereses, y necesidades orientadas al Desarrollo Endógeno, y así incorporar a nuestros egresados al campo ocupacional, con una formación tanto académica, como industrial.</p>
-
-    <h2>Objetivos Institucionales</h2>
-    <ul>
-        <li>Fomentar, en nuestros estudiantes, actitudes polivalentes, intereses, y necesidades en el campo industrial, enmarcado en la revolución tecnológica, adaptada a las nuevas condiciones de la producción, y el trabajo para la economía local, regional y nacional.</li>
-        <li>Formar Técnicos medios polivalentes en las distintas especialidades del área industrial involucrar a la Comunidad Educativa en el proceso educativo y el quehacer escolar.</li>
-        <li>Crear los espacios de crecimiento y fortalecimiento de la identidad y el sentido de pertenencia a la institución y al país.</li>
-        <li>Motivar a la familia etiana para mantener el sentido de pertenencia institucional.</li>
-        <li>Establecer programas de actualización permanente, del personal docente especializado en el área técnica y académica.</li>
-        <li>Establecer relaciones inter-empresariales que brinden la posibilidad de la creación de microempresarios.</li>
-    </ul>
-
-    <h2>Historia</h2>
-    <p>La Escuela Técnica Industrial Anselmo Belloso, ubicada en el Municipio San Francisco, Estado Zulia, fue fundada el 1° de septiembre de 1958, en las instalaciones que hoy ocupa el Liceo Coquivacoa, en el sector Pomona con el nombre de Escuela Técnica Industrial de Maracaibo de manera provisional mientras se culminaba la planta física en el espacio que hoy ocupa. La edificación estuvo comprendida entre los años 1.957 al 1.961.</p>
-    <p>La ejecución de esta obra fue posible por la iniciativa de la cámara de Industriales del Zulia bajo la presidencia del Sr. Eduardo Schmilinski y la cooperación financiera de las siguientes entidades:</p>
-    <ul>
-        <li>Presidente Constitucional de la Republica</li>
-        <li>Gobernador del Estado Zulia</li>
-        <li>CIA. SHELL de Venezuela LTD</li>
-        <li>Ministerio de Educación</li>
-        <li>Ministerio de Obras Publicas</li>
-        <li>Consejo Municipal del Distrito Maracaibo</li>
-        <li>Sr. Gilberto Faria</li>
-        <li>Dr. Eduardo Márquez</li>
-        <li>Acero Nacional CA.</li>
-        <li>Gomes Castro Hermanos</li>
-        <li>CA. Banco Comercial de Maracaibo</li>
-        <li>Estructuras “CENO” de Occidente</li>
-        <li>Impermeabilizadora Zuliana</li>
-        <li>La Casa Eléctrica CA.</li>
-        <li>Distribuidora de alfarerías Unidas del Zulia CA.</li>
-        <li>Fundación CREOLE.</li>
-        <li>Mene Grande OIL Company.</li>
-        <li>Internacional OIL Petroleum CO.</li>
-        <li>CA. Energía eléctrica de Venezuela.</li>
-        <li>CA. Venezolana de Cemento</li>
-        <li>CA. Cervecería Regional</li>
-        <li>Gustavo Zingg SA.</li>
-        <li>Pinturas Internacional CA.</li>
-        <li>Manufacturas THE BEST CA.</li>
-        <li>Constructora “OTICA” CA.</li>
-        <li>Pastas y Alimentos Anita SA.</li>
-        <li>CIA. TECZUNE</li>
-        <li>Fábrica de Hielo el Toro CA.</li>
-        <li>B.V.D de Venezuela CA.</li>
-    </ul>
-    <p>Siendo reinaugurada el 22 de noviembre de 1.961 con el nombre de Escuela Técnica Industrial de Maracaibo ahora con su nueva sede, donde está ubicada actualmente. Es de hacer notar que esta institución comenzó con dos especialidades (mecánica, electricidad), en el nivel de peritos, para 1964-65, egresa la primera promoción de técnicos en electricidad y química. En el campo de la Electrónica fue en 1968, cuando egresó la 1era Promoción de Peritos Electrónicos.</p>
-    <p>Para 1972, sufre un proceso de reforma curricular en la búsqueda de un nuevo perfil del bachiller industrial con oportunidad de trabajo y prosecución de estudios universitarios. En 1982 se hace un replanteamiento con el perfil de Técnico Medio Industrial a través del ciclo Técnico Industrial.</p>
+<!-- BARRA CIBERNÉTICA SUPERIOR -->
+<div class="top-bar-tech">
+    <div class="top-bar-inner">
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <span><i class="fa-solid fa-location-dot" style="color: #f59e0b;"></i> San Francisco, Edo. Zulia - Venezuela</span>
+            <span><i class="fa-solid fa-building-columns" style="color: #38bdf8;"></i> MPPE • Zona Educativa Zulia</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <span class="top-bar-badge-live">
+                <span class="pulse-circle"></span> Censo Académico 2026-2027 Abierto
+            </span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #cbd5e1;">
+                <i class="fa-solid fa-envelope" style="color: #f59e0b;"></i> e.t.icapitananselmobelloso@gmail.com
+            </span>
+        </div>
+    </div>
 </div>
 
-<footer>
-    &copy; 2026 E.T.I. Capitán Anselmo Belloso | Todos los derechos reservados.
+<!-- CABECERA INSTITUCIONAL HERO TECH -->
+<header class="site-header-cyber">
+    <div class="header-wrapper-tech">
+        <div class="header-brand-block">
+            <img src="logo.jpg" alt="Escudo E.T.I. Capitán Anselmo Belloso" class="logo-glowing">
+            <div class="header-texts">
+                <h1>Escuela Técnica Industrial <span class="gold">Capitán Anselmo Belloso</span></h1>
+                <p>Centro Experimental de Educación Robinsoniana y Formación Tecnológica Polivalente</p>
+                <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); padding: 4px 14px; border-radius: 9999px; font-size: 12px; font-weight: 700; margin-top: 8px; color: #f8fafc;">
+                    <i class="fa-solid fa-certificate" style="color: #f59e0b;"></i> Excelencia Técnica • Disciplina de Taller • Soberanía Productiva
+                </div>
+            </div>
+        </div>
+
+        <div class="header-kpi-pill">
+            <div class="kpi-unit">
+                <span class="num">1.932</span>
+                <span class="txt">Estudiantes</span>
+            </div>
+            <div style="width: 1px; background: rgba(255,255,255,0.15);"></div>
+            <div class="kpi-unit">
+                <span class="num">65</span>
+                <span class="txt">Docentes</span>
+            </div>
+            <div style="width: 1px; background: rgba(255,255,255,0.15);"></div>
+            <div class="kpi-unit">
+                <span class="num">9</span>
+                <span class="txt">Menciones</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- BARRA DE NAVEGACIÓN GLASS -->
+<nav class="site-nav-glass">
+    <div class="nav-container-tech">
+        <ul class="nav-links-tech">
+            <li><a href="index.html" class="active"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li><a href="censo.html" class="btn-nav-censo-glow"><i class="fa-solid fa-file-pen"></i> Realizar Censo</a></li>
+            <li><a href="menciones.html"><i class="fa-solid fa-gears"></i> Menciones & Pensum</a></li>
+            <li><a href="portal_consulta.html"><i class="fa-solid fa-id-card"></i> Carnet & Consulta</a></li>
+            <li><a href="noticias.html"><i class="fa-solid fa-newspaper"></i> Cartelera</a></li>
+            <li><a href="direccion.html"><i class="fa-solid fa-sitemap"></i> Dirección</a></li>
+            <li><a href="contacto.html"><i class="fa-solid fa-headset"></i> Contacto</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO CYBER BANNER CON FOTO REAL Y 3D GLOW -->
+<section class="hero-cyber-banner">
+    <div class="hero-cyber-inner">
+        <div class="hero-badge-glow">
+            <i class="fa-solid fa-atom"></i> Innovación Educativa y Transformación Industrial 2026-2027
+        </div>
+        <h2 class="hero-cyber-title">
+            Forjando a los <span class="glow-gold">Técnicos Industriales</span> del Porvenir de <span class="glow-cyan">Venezuela</span>
+        </h2>
+        <p class="hero-cyber-desc">
+            Más de seis décadas capacitando con tecnología real, talleres electromecánicos, laboratorios de química y plantas térmicas a los Técnicos Medios que lideran el parque industrial y petrolero nacional.
+        </p>
+        <div class="hero-cta-flex">
+            <a href="censo.html" class="btn-cta-gold">
+                <i class="fa-solid fa-pen-to-square"></i> Iniciar Censo Escolar Online
+            </a>
+            <a href="menciones.html" class="btn-cta-glass">
+                <i class="fa-solid fa-book-bookmark"></i> Conocer las 9 Menciones
+            </a>
+            <a href="portal_consulta.html" class="btn-cta-glass">
+                <i class="fa-solid fa-qrcode"></i> Validar Carnet Digital
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ESTADÍSTICAS ELEVADAS -->
+<div class="stats-floating-row">
+    <div class="stats-grid-tech">
+        <div class="stat-card-tech">
+            <div class="stat-icon-tech"><i class="fa-solid fa-user-graduate"></i></div>
+            <div>
+                <h3 style="font-size: 32px; font-weight: 900; line-height: 1; color: #0b2545;">1.932</h3>
+                <p style="font-size: 13px; font-weight: 800; color: #64748b; text-transform: uppercase; margin-top: 4px;">Alumnos Matriculados</p>
+            </div>
+        </div>
+
+        <div class="stat-card-tech">
+            <div class="stat-icon-tech" style="background: linear-gradient(135deg, #d97706, #f59e0b);"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <div>
+                <h3 style="font-size: 32px; font-weight: 900; line-height: 1; color: #0b2545;">65</h3>
+                <p style="font-size: 13px; font-weight: 800; color: #64748b; text-transform: uppercase; margin-top: 4px;">Profesores Especialistas</p>
+            </div>
+        </div>
+
+        <div class="stat-card-tech">
+            <div class="stat-icon-tech" style="background: linear-gradient(135deg, #059669, #10b981);"><i class="fa-solid fa-industry"></i></div>
+            <div>
+                <h3 style="font-size: 32px; font-weight: 900; line-height: 1; color: #0b2545;">9</h3>
+                <p style="font-size: 13px; font-weight: 800; color: #64748b; text-transform: uppercase; margin-top: 4px;">Menciones Técnicas</p>
+            </div>
+        </div>
+
+        <div class="stat-card-tech">
+            <div class="stat-icon-tech" style="background: linear-gradient(135deg, #7c3aed, #a855f7);"><i class="fa-solid fa-landmark"></i></div>
+            <div>
+                <h3 style="font-size: 32px; font-weight: 900; line-height: 1; color: #0b2545;">+65</h3>
+                <p style="font-size: 13px; font-weight: 800; color: #64748b; text-transform: uppercase; margin-top: 4px;">Años de Historia (1958)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CONTENIDO PRINCIPAL -->
+<main class="main-wrapper-tech">
+
+    <!-- RESEÑAS DE LAS 9 MENCIONES CON FOTOS REALES EN ALTA DEFINICIÓN -->
+    <section class="content-card-tech">
+        <div style="margin-bottom: 25px;">
+            <span class="section-badge-tech">Oferta Técnica Robinsoniana</span>
+            <h2 class="section-title-tech">Nuestras 9 Menciones de Educación Técnica</h2>
+            <p class="section-desc-tech">
+                Formación integral de 6 años lectivos conducente al título de <strong>Técnico Medio Industrial</strong>, habilitado para incorporarse al campo productivo o proseguir estudios de ingeniería universitaria.
+            </p>
+        </div>
+
+        <div class="grid-menciones-hd">
+
+            <!-- 1. Transporte Multimodal -->
+            <article class="card-mencion-hd">
+                <div class="mencion-image-box">
+                    <img src="img/menciones/multimodal.jpg" alt="Transporte Multimodal">
+                    <span class="mencion-badge-tag tag-transporte"><i class="fa-solid fa-ship"></i> Transporte</span>
+                </div>
+                <div class="mencion-info-body">
+                    <h3>Transporte - Multimodal</h3>
+                    <p>
+                        Forma especialistas en la integración física y documental del transporte marítimo, aéreo, ferroviario y terrestre, logística portuaria y aduanas internacionales.
+                    </p>
+                    <div class="mencion-tags-flex">
+                        <span class="tag-item-chip">Logística Portuaria</span>
+                        <span class="tag-item-chip">Aduanas</span>
+                        <span class="tag-item-chip">Supply Chain</span>
+                    </div>
+                    <div class="mencion-action-footer">
+                        <a href="menciones.html#multimodal" class="btn-ver-pensum-tech">Ver Pensum <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="censo.html?mencion=multimodal" class="btn-censo-pill-tech">Censarse</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. Transporte Terrestre -->
+            <article class="card-mencion-hd">
+                <div class="mencion-image-box">
+                    <img src="img/menciones/terrestre.jpg" alt="Transporte Terrestre">
+                    <span class="mencion-badge-tag tag-transporte"><i class="fa-solid fa-truck-moving"></i> Transporte</span>
+                </div>
+                <div class="mencion-info-body">
+                    <h3>Transporte - Terrestre</h3>
+                    <p>
+                        Mantenimiento correctivo y preventivo de unidades automotrices livianas y de carga pesada, motores diésel y gasolina, inyección electrónica computarizada y frenos de aire.
+                    </p>
+                    <div class="mencion-tags-flex">
+                        <span class="tag-item-chip">Motores Diésel</span>
+                        <span class="tag-item-chip">Inyección Escáner</span>
+                        <span class="tag-item-chip">Transmisiones</span>
+                    </div>
+                    <div class="mencion-action-footer">
+                        <a href="menciones.html#terrestre" class="btn-ver-pensum-tech">Ver Pensum <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="censo.html?mencion=terrestre" class="btn-censo-pill-tech">Censarse</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3. Metalmecánica -->
+            <article class="card-mencion-hd">
+                <div class="mencion-image-box">
+                    <img src="img/menciones/metalmecanica.jpg" alt="Metalmecánica">
+                    <span class="mencion-badge-tag tag-industrial"><i class="fa-solid fa-screwdriver-wrench"></i> Industrial</span>
+                </div>
+                <div class="mencion-info-body">
+                    <h3>Metalmecánica</h3>
+                    <p>
+                        Mecanizado de precisión por arranque de viruta en tornos y fresadoras universales y CNC, soldadura especializada TIG/MIG/SMAW, ajuste mecánico y diseño asistido CAD/CAM.
+                    </p>
+                    <div class="mencion-tags-flex">
+                        <span class="tag-item-chip">Tornos y Fresas</span>
+                        <span class="tag-item-chip">Soldadura TIG/MIG</span>
+                        <span class="tag-item-chip">Mecanizado CNC</span>
+                    </div>
+                    <div class="mencion-action-footer">
+                        <a href="menciones.html#metalmecanica" class="btn-ver-pensum-tech">Ver Pensum <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="censo.html?mencion=metalmecanica" class="btn-censo-pill-tech">Censarse</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4. Electrónica -->
+            <article class="card-mencion-hd">
+                <div class="mencion-image-box">
+                    <img src="img/menciones/electronica.jpg" alt="Electrónica Industrial">
+                    <span class="mencion-badge-tag tag-industrial"><i class="fa-solid fa-bolt"></i> Industrial</span>
+                </div>
+                <div class="mencion-info-body">
+                    <h3>Electrónica Industrial</h3>
+                    <p>
+                        Diseño y calibración de sistemas automatizados con PLC, circuitos impresos (PCB), microcontroladores, robótica básica e instrumentación electrónica de procesos industriales.
+                    </p>
+                    <div class="mencion-tags-flex">
+                        <span class="tag-item-chip">Automatización PLC</span>
+                        <span class="tag-item-chip">Robótica</span>
+                        <span class="tag-item-chip">Sistemas SCADA</span>
+                    </div>
+                    <div class="mencion-action-footer">
+                        <a href="menciones.html#electronica" class="btn-ver-pensum-tech">Ver Pensum <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="censo.html?mencion=electronica" class="btn-censo-pill-tech">Censarse</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5. Mecánica Térmica -->
+            <article class="card-mencion-hd">
+                <div class="mencion-image-box">
+                    <img src="img/menciones/termica.jpg" alt="Mecánica Térmica">
+                    <span class="mencion-badge-tag tag-industrial"><i class="fa-solid fa-snowflake"></i> Industrial</span>
+                </div>
+                <div class="mencion-info-body">
+                    <h3>Mecánica Térmica</h3>
+                    <p>
+                        Refrigeración comercial e industrial, sistemas de climatización HVAC y centrales de agua helada (Chillers), calderas y plantas generadoras de vapor para la industria.
+                    </p>
+                    <div class="mencion-tags-flex">
+                        <span class="tag-item-chip">Refrigeración</span>
+                        <span class="tag-item-chip">Climatización HVAC</span>
+                        <span class="tag-item-chip">Calderas Vapor</span>
+                    </div>
+                    <div class="mencion-action-footer">
+                        <a href="menciones.html#termica" class="btn-ver-pensum-tech">Ver Pensum <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="censo.html?mencion=termica" class="btn-censo-pill-tech">Censarse</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 6. Química Industrial -->
+            <article class="card-mencion-hd">
+                <div class="mencion-image-box">
+                    <img src="img/menciones/quimica.jpg" alt="Química Industrial">
+                    <span class="mencion-badge-tag tag-industrial"><i class="fa-solid fa-flask-vial"></i> Industrial</span>
+                </div>
+                <div class="mencion-info-body">
+                    <h3>Química Industrial</h3>
+                    <p>
+                        Análisis físico-químico cuantitativo y cualitativo en laboratorio, operaciones unitarias, síntesis industrial, tratamiento de aguas y control estadístico de calidad bromatológica.
+                    </p>
+                    <div class="mencion-tags-flex">
+                        <span class="tag-item-chip">Laboratorio</span>
+                        <span class="tag-item-chip">Tratamiento Aguas</span>
+                        <span class="tag-item-chip">Control Calidad</span>
+                    </div>
+                    <div class="mencion-action-footer">
+                        <a href="menciones.html#quimica" class="btn-ver-pensum-tech">Ver Pensum <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="censo.html?mencion=quimica" class="btn-censo-pill-tech">Censarse</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 7. Refinación y Petroquímica -->
+            <article class="card-mencion-hd">
+                <div class="mencion-image-box">
+                    <img src="img/menciones/refinacion.jpg" alt="Refinación y Petroquímica">
+                    <span class="mencion-badge-tag tag-hidrocarburos"><i class="fa-solid fa-oil-well"></i> Hidrocarburos</span>
+                </div>
+                <div class="mencion-info-body">
+                    <h3>Refinación y Petroquímica</h3>
+                    <p>
+                        Operación y supervisión de plantas de fraccionamiento, destilación de crudos, craqueo catalítico, síntesis de polímeros plásticos y normas de seguridad industrial petrolera.
+                    </p>
+                    <div class="mencion-tags-flex">
+                        <span class="tag-item-chip">Destilación</span>
+                        <span class="tag-item-chip">Polímeros</span>
+                        <span class="tag-item-chip">Seguridad SIAHO</span>
+                    </div>
+                    <div class="mencion-action-footer">
+                        <a href="menciones.html#refinacion" class="btn-ver-pensum-tech">Ver Pensum <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="censo.html?mencion=refinacion" class="btn-censo-pill-tech">Censarse</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 8. Petróleo y Gas -->
+            <article class="card-mencion-hd">
+                <div class="mencion-image-box">
+                    <img src="img/menciones/petroleo.jpg" alt="Petróleo y Gas">
+                    <span class="mencion-badge-tag tag-hidrocarburos"><i class="fa-solid fa-fire-flame-simple"></i> Hidrocarburos</span>
+                </div>
+                <div class="mencion-info-body">
+                    <h3>Petróleo y Gas</h3>
+                    <p>
+                        Perforación, completación de pozos, fluidos de perforación, estaciones de flujo, levantamiento artificial por gas o bombeo y plantas compresoras de gas natural.
+                    </p>
+                    <div class="mencion-tags-flex">
+                        <span class="tag-item-chip">Pozos Petroleros</span>
+                        <span class="tag-item-chip">Gas Natural</span>
+                        <span class="tag-item-chip">Yacimientos</span>
+                    </div>
+                    <div class="mencion-action-footer">
+                        <a href="menciones.html#petroleo" class="btn-ver-pensum-tech">Ver Pensum <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="censo.html?mencion=petroleo" class="btn-censo-pill-tech">Censarse</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 9. Tecnología de Alimentos -->
+            <article class="card-mencion-hd">
+                <div class="mencion-image-box">
+                    <img src="img/menciones/alimentos.jpg" alt="Tecnología de Alimentos">
+                    <span class="mencion-badge-tag tag-agro"><i class="fa-solid fa-wheat-awn"></i> Agropecuaria</span>
+                </div>
+                <div class="mencion-info-body">
+                    <h3>Tecnología de Alimentos</h3>
+                    <p>
+                        Transformación y preservación agroalimentaria de lácteos, cárnicos y cereales, análisis bromatológico, microbiología y aseguramiento de inocuidad según normas HACCP.
+                    </p>
+                    <div class="mencion-tags-flex">
+                        <span class="tag-item-chip">Inocuidad HACCP</span>
+                        <span class="tag-item-chip">Lácteos y Cárnicos</span>
+                        <span class="tag-item-chip">Bromatología</span>
+                    </div>
+                    <div class="mencion-action-footer">
+                        <a href="menciones.html#alimentos" class="btn-ver-pensum-tech">Ver Pensum <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="censo.html?mencion=alimentos" class="btn-censo-pill-tech">Censarse</a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- RESEÑA HISTÓRICA PROFUNDA Y LÍNEA DE TIEMPO INSTITUCIONAL -->
+    <section class="content-card-tech">
+        <div style="margin-bottom: 25px;">
+            <span class="section-badge-tech">Memoria y Patrimonio del Zulia</span>
+            <h2 class="section-title-tech">Reseña Histórica de Nuestra Institución</h2>
+            <p class="section-desc-tech">
+                Un legado de más de seis décadas formando la fuerza motriz del desarrollo técnico y tecnológico del Estado Zulia y Venezuela.
+            </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin-bottom: 30px;">
+            <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px; padding: 26px;">
+                <h3 style="color: #0b2545; font-size: 19px; margin-bottom: 12px;">🏛️ Génesis y Fundación (1958)</h3>
+                <p style="font-size: 14.5px; color: #475569; text-align: justify; line-height: 1.7;">
+                    El 1° de septiembre de 1958, por resolución ministerial, se decreta la creación de la <strong>Escuela Técnica Industrial de Maracaibo</strong>, funcionando provisionalmente en el sector Pomona bajo la dirección de ilustres educadores que soñaron con un epicentro técnico capaz de impulsar la naciente industrialización nacional.
+                </p>
+            </div>
+            
+            <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px; padding: 26px;">
+                <h3 style="color: #d97706; font-size: 19px; margin-bottom: 12px;">⚙️ Sede Definitiva en San Francisco (1961)</h3>
+                <p style="font-size: 14.5px; color: #475569; text-align: justify; line-height: 1.7;">
+                    El <strong>22 de noviembre de 1961</strong> fue inaugurada formalmente la actual planta física en el Municipio San Francisco, adoptando el insigne nombre del Capitán Anselmo Belloso. Con naves industriales para torno, fundición, química y electrónica, se convirtió de inmediato en la mayor escuela técnica de la región occidental.
+                </p>
+            </div>
+        </div>
+
+        <!-- LÍNEA DE TIEMPO VISUAL -->
+        <div class="timeline-container">
+            <div class="timeline-entry">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content-card">
+                    <span class="timeline-year-badge">1964</span>
+                    <h4 class="timeline-title">Primeras Promociones de Técnicos</h4>
+                    <p class="timeline-desc">Egresan las primeras cohortes de peritos y técnicos medios en Electricidad, Química y Mecánica General, ingresando directamente a Petróleos de Venezuela, ENELVEN y complejos siderúrgicos.</p>
+                </div>
+            </div>
+
+            <div class="timeline-entry">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content-card">
+                    <span class="timeline-year-badge">1970 - 1990</span>
+                    <h4 class="timeline-title">Expansión de Especialidades y Convenios Petroleros</h4>
+                    <p class="timeline-desc">Se incorporan formalmente los talleres de Electrónica, Mecánica Térmica y Petróleo, consolidando convenios de pasantías industriales de 480 horas para los alumnos del último año.</p>
+                </div>
+            </div>
+
+            <div class="timeline-entry">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content-card">
+                    <span class="timeline-year-badge">2000 - 2026</span>
+                    <h4 class="timeline-title">Reimpulso de las Escuelas Técnicas Robinsonianas</h4>
+                    <p class="timeline-desc">La institución moderniza su currículo a 6 años formativos bajo la premisa de "aprender haciendo", expandiendo su oferta a las 9 menciones técnicas actuales para dar cabida a 1.932 estudiantes con 65 docentes de alto nivel.</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- PIE DE PÁGINA IMPERIAL -->
+<footer class="site-footer-cyber">
+    <div class="footer-cyber-grid">
+        <div class="footer-cyber-widget">
+            <h4>E.T.I. Capitán Anselmo Belloso</h4>
+            <p>Pilar de la Educación Técnica Industrial Robinsoniana en el Zulia desde 1958. Comprometidos con el trabajo creador y la soberanía tecnológica.</p>
+            <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px;">
+                <i class="fa-solid fa-envelope" style="color: #f59e0b;"></i> e.t.icapitananselmobelloso@gmail.com
+            </p>
+        </div>
+
+        <div class="footer-cyber-widget">
+            <h4>Enlaces Rápidos</h4>
+            <ul class="footer-nav-list">
+                <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Portada Principal</a></li>
+                <li><a href="censo.html"><i class="fa-solid fa-angle-right"></i> Censo Escolar 2026-2027</a></li>
+                <li><a href="menciones.html"><i class="fa-solid fa-angle-right"></i> Pensum de las 9 Menciones</a></li>
+                <li><a href="portal_consulta.html"><i class="fa-solid fa-angle-right"></i> Carnetización Digital</a></li>
+                <li><a href="noticias.html"><i class="fa-solid fa-angle-right"></i> Cartelera Informativa</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-cyber-widget">
+            <h4>Especialidades Técnicas</h4>
+            <ul class="footer-nav-list">
+                <li><a href="menciones.html#multimodal"><i class="fa-solid fa-ship"></i> Transporte Multimodal</a></li>
+                <li><a href="menciones.html#metalmecanica"><i class="fa-solid fa-screwdriver-wrench"></i> Metalmecánica</a></li>
+                <li><a href="menciones.html#electronica"><i class="fa-solid fa-bolt"></i> Electrónica Industrial</a></li>
+                <li><a href="menciones.html#refinacion"><i class="fa-solid fa-oil-well"></i> Refinación y Petroquímica</a></li>
+                <li><a href="menciones.html#alimentos"><i class="fa-solid fa-wheat-awn"></i> Tecnología de Alimentos</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-cyber-widget">
+            <h4>Sede Institucional</h4>
+            <p><i class="fa-solid fa-location-dot" style="color: #f59e0b;"></i> Avenida Principal, Municipio San Francisco, Estado Zulia, Venezuela.</p>
+            <p><i class="fa-solid fa-clock" style="color: #f59e0b;"></i> Lunes a Viernes: 7:30 AM a 1:00 PM</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom-cyber">
+        &copy; 2026 Escuela Técnica Industrial Robinsoniana Capitán Anselmo Belloso • Desarrollado para la Comunidad Etiana.
+    </div>
 </footer>
 
+<script src="js/main.js"></script>
 </body>
 </html>
-
-```

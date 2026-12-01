@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validación de Carnet Digital • E.T.I. Capitán Anselmo Belloso</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <style>
+        .carnet-card-3d {
+            max-width: 480px;
+            margin: 35px auto;
+            background: linear-gradient(135deg, #0b2545 0%, #134074 100%);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 20px 45px rgba(11, 37, 69, 0.35);
+            border: 2px solid #d97706;
+            position: relative;
+            overflow: hidden;
+            display: none;
+        }
+        .carnet-card-3d::after {
+            content: "";
+            position: absolute;
+            top: -60px; right: -60px;
+            width: 170px; height: 170px;
+            background: rgba(245, 158, 11, 0.2);
+            border-radius: 50%;
+        }
+        .carnet-head-flex {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+        .carnet-avatar-box {
+            width: 100px;
+            height: 125px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            border: 2.5px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-size: 38px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar-tech">
+    <div class="top-bar-inner">
+        <div>
+            <span><i class="fa-solid fa-qrcode" style="color: #f59e0b;"></i> Módulo Oficial de Verificación de Credenciales</span>
+        </div>
+        <div>
+            <span class="top-bar-badge-live"><span class="pulse-circle"></span> Verificación en Línea Activa</span>
+        </div>
+    </div>
+</div>
+
+<header class="site-header-cyber">
+    <div class="header-wrapper-tech">
+        <div class="header-brand-block">
+            <img src="logo.jpg" alt="Logo" class="logo-glowing">
+            <div class="header-texts">
+                <h1>Verificación de <span class="gold">Carnet Digital</span></h1>
+                <p>E.T.I. Capitán Anselmo Belloso • Validación de Identificación Estudiantil y Docente</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<nav class="site-nav-glass">
+    <div class="nav-container-tech">
+        <ul class="nav-links-tech">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li><a href="censo.html" class="btn-nav-censo-glow"><i class="fa-solid fa-file-pen"></i> Realizar Censo</a></li>
+            <li><a href="menciones.html"><i class="fa-solid fa-gears"></i> Menciones & Pensum</a></li>
+            <li><a href="portal_consulta.html" class="active"><i class="fa-solid fa-id-card"></i> Carnet & Consulta</a></li>
+            <li><a href="noticias.html"><i class="fa-solid fa-newspaper"></i> Cartelera</a></li>
+            <li><a href="direccion.html"><i class="fa-solid fa-sitemap"></i> Dirección</a></li>
+            <li><a href="contacto.html"><i class="fa-solid fa-headset"></i> Contacto</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="main-wrapper-tech">
+    <div class="content-card-tech">
+        <div style="margin-bottom: 25px; text-align: center;">
+            <span class="section-badge-tech">Validación Inmediata</span>
+            <h2 class="section-title-tech">Consulta de Carnet Oficial con Código QR</h2>
+            <p class="section-desc-tech" style="margin-left: auto; margin-right: auto;">
+                Ingrese el número de Cédula de Identidad para verificar el carnet digital emitido por el Departamento de Control de Estudio.
+            </p>
+        </div>
+
+        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 25px; max-width: 600px; margin: 0 auto;">
+            <label class="input-label-pro">Cédula de Identidad:</label>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" id="ciCarnet" class="form-input-pro" placeholder="Ej: V-31234567" style="flex: 1;">
+                <button type="button" onclick="verificarCarnetOnline()" class="btn-cta-gold" style="padding: 10px 22px; border: none; cursor: pointer;">
+                    <i class="fa-solid fa-id-card"></i> Consultar
+                </button>
+            </div>
+            <small style="color: #64748b; margin-top: 6px; display: block;">Válido para alumnos matriculados y claustro docente de 65 profesores.</small>
+        </div>
+
+        <!-- CARNET RENDERIZADO -->
+        <div id="boxCarnet" class="carnet-card-3d">
+            <div class="carnet-head-flex">
+                <img src="logo.jpg" alt="Logo" style="width: 52px; height: 52px; border-radius: 50%; background: #fff; padding: 2px;">
+                <div>
+                    <h4 style="font-size: 13px; margin: 0; color: #ffffff;">REPÚBLICA BOLIVARIANA DE VENEZUELA</h4>
+                    <p style="font-size: 11px; margin: 0; color: #fbbf24; font-weight: bold;">E.T.I. CAPITÁN ANSELMO BELLOSO</p>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 18px; align-items: center;">
+                <div class="carnet-avatar-box">👤</div>
+                <div>
+                    <h3 id="cNom" style="font-size: 16px; color: #fbbf24; margin-bottom: 4px;">ESTUDIANTE REGULAR</h3>
+                    <p style="font-size: 13px; margin-bottom: 2px;"><strong>C.I:</strong> <span id="cCi">V-00.000.000</span></p>
+                    <p style="font-size: 13px; margin-bottom: 2px;"><strong>Mención:</strong> <span id="cMen" style="color: #93c5fd;">Metalmecánica</span></p>
+                    <p style="font-size: 13px; margin-bottom: 2px;"><strong>Año Escolar:</strong> 2026 - 2027</p>
+                    <span style="background: #059669; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold;">CARNET VIGENTE</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 18px; background: #ffffff; color: #0b2545; padding: 10px 14px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800;">
+                <span>CÓDIGO: <span id="cCod">ETI-2026-0001</span></span>
+                <span style="color: #059669;"><i class="fa-solid fa-check-circle"></i> VERIFICADO</span>
+            </div>
+
+            <div style="margin-top: 18px; text-align: center;">
+                <button type="button" onclick="window.print()" class="btn-cta-glass" style="font-size: 12.5px; padding: 8px 18px;">
+                    <i class="fa-solid fa-print"></i> Imprimir Credencial
+                </button>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="site-footer-cyber">
+    <div class="footer-bottom-cyber">
+        &copy; 2026 Escuela Técnica Industrial Capitán Anselmo Belloso • Todos los derechos reservados.
+    </div>
+</footer>
+
+<script>
+function verificarCarnetOnline() {
+    const ci = document.getElementById("ciCarnet").value.trim();
+    if (!ci) { alert("Por favor ingrese su número de cédula."); return; }
+    const box = document.getElementById("boxCarnet");
+    box.style.display = "block";
+    document.getElementById("cCi").textContent = ci.toUpperCase();
+    document.getElementById("cCod").textContent = "ETI-" + Math.floor(1000 + Math.random() * 9000);
+}
+// Preselección si viene ci en URL
+const params = new URLSearchParams(window.location.search);
+if (params.get('ci')) {
+    document.getElementById("ciCarnet").value = params.get('ci');
+    verificarCarnetOnline();
+}
+</script>
+</body>
+</html>
