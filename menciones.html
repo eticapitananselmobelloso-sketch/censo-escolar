@@ -629,22 +629,46 @@
 document.addEventListener("DOMContentLoaded", function() {
     const filterBtns = document.querySelectorAll(".filter-btn-tech");
     const items = document.querySelectorAll(".item-mencion");
+    const filterBar = document.querySelector(".filter-nav-bar");
 
     filterBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", function(e) {
+            e.preventDefault();
             filterBtns.forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            const fil = btn.getAttribute("data-filter");
-
+            this.classList.add("active");
+            const fil = this.getAttribute("data-filter");
+            
+            let firstVisible = null;
             items.forEach(it => {
                 if (fil === "all" || it.classList.contains(fil)) {
                     it.style.display = "block";
+                    if (!firstVisible) firstVisible = it;
                 } else {
                     it.style.display = "none";
                 }
             });
+
+            // Si el usuario hace clic estando abajo, hacer scroll automático suave arriba hacia las menciones filtradas
+            if (filterBar) {
+                const navHeight = 90;
+                const targetPos = filterBar.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                window.scrollTo({
+                    top: Math.max(0, targetPos),
+                    behavior: "smooth"
+                });
+            }
         });
     });
+
+    // Soporte para URL con hash o parametro (?filter=transporte o #transporte)
+    const urlParams = new URLSearchParams(window.location.search);
+    const filterParam = urlParams.get('categoria') || urlParams.get('filter') || window.location.hash.replace('#', '');
+    if (filterParam) {
+        const matchingBtn = document.querySelector('.filter-btn-tech[data-filter="' + filterParam + '"]');
+        if (matchingBtn) {
+            matchingBtn.click();
+        }
+    }
 });
 </script>
 <script src="js/interactive-bg.js"></script>
