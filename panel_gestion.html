@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGE-CE | Control de Estudios - E.T.I. Capitán Anselmo Belloso</title>
+  
+  <!-- Iconos Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Fuentes Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Estilos del Sistema -->
+  <link rel="stylesheet" href="/panel_estilos.css">
+  <link rel="icon" type="image/jpeg" href="/logo.jpg">
+</head>
+<body>
+
+  <!-- =======================================================
+       PANTALLA DE ACCESO / LOGIN POR ROLES
+       ======================================================= -->
+  <div id="loginSection" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-badges">
+          <img src="/img/maracaibo/bandera_venezuela.png" alt="Venezuela" class="flag-badge">
+          <img src="/logo.jpg" alt="ETI Anselmo Belloso" class="inst-badge">
+          <img src="/img/maracaibo/bandera_zulia.png" alt="Zulia" class="flag-badge">
+        </div>
+        <h1>SIGE-CE</h1>
+        <p>Sistema Integral de Gestión de Control de Estudios</p>
+        <span style="font-size: 0.75rem; color: #38bdf8; font-weight: 700; letter-spacing: 0.5px;">E.T.I. CAPITÁN ANSELMO BELLOSO</span>
+      </div>
+
+      <form id="formLogin" onsubmit="event.preventDefault(); authLogin();">
+        <div class="form-group">
+          <label><i class="fa-solid fa-user-shield"></i> Usuario / Cédula</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="loginUsername" placeholder="Ej: directivo, V-12345678" required autocomplete="username">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-lock"></i> Contraseña</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-key"></i>
+            <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+        </div>
+
+        <button type="submit" id="btnLoginSubmit" class="btn-primary">
+          <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión en Sistema
+        </button>
+      </form>
+
+      <div class="quick-demo-users">
+        <span>Accesos Rápidos del Plantel</span>
+        <div class="demo-buttons-grid">
+          <button type="button" class="btn-demo-tag" onclick="quickFill('directivo','Admin2026*')">
+            <i class="fa-solid fa-crown" style="color:#fbbf24"></i> Directivo
+          </button>
+          <button type="button" class="btn-demo-tag" onclick="quickFill('subdirector','Subdir2026*')">
+            <i class="fa-solid fa-user-gear" style="color:#38bdf8"></i> Subdirector
+          </button>
+          <button type="button" class="btn-demo-tag" onclick="quickFill('docente1','Docente2026*')">
+            <i class="fa-solid fa-chalkboard-user" style="color:#34d399"></i> Docente
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       APP SHELL: PANEL PRINCIPAL (SIDEBAR + TOPBAR + VIEWS)
+       ======================================================= -->
+  <div id="mainAppLayout" class="app-container" style="display: none;">
+
+    <!-- SIDEBAR LATERAL -->
+    <aside id="mainSidebar" class="sidebar">
+      <div class="sidebar-header">
+        <img src="/logo.jpg" alt="Logo Anselmo Belloso" class="inst-logo">
+        <div class="sidebar-brand">
+          <h2>SIGE-CE</h2>
+          <p>E.T.I. Belloso</p>
+        </div>
+      </div>
+
+      <!-- Info Usuario Logueado -->
+      <div class="sidebar-user-card">
+        <div class="user-avatar-badge" id="userAvatarLetter">U</div>
+        <div class="user-info-text">
+          <div class="user-name" id="currentUserName">Usuario Activo</div>
+          <span class="user-role-badge role-directivo" id="currentUserRoleBadge">DIRECTIVO</span>
+        </div>
+      </div>
+
+      <!-- Menu de Navegacion -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Principal</div>
+        <a class="nav-item active" onclick="switchView('dashboard')">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Panel de Resumen</span>
+        </a>
+
+        <div class="nav-section-title">Control de Estudios</div>
+        <a class="nav-item" onclick="switchView('estudiantes')">
+          <i class="fa-solid fa-user-graduate"></i>
+          <span>Estudiantes (1.932)</span>
+        </a>
+        <a class="nav-item" onclick="switchView('menciones')">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>9 Menciones Técnicas</span>
+        </a>
+        <a class="nav-item" onclick="switchView('docentes')">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>Claustro Docente (65)</span>
+        </a>
+        <a class="nav-item" onclick="switchView('calificaciones')">
+          <i class="fa-solid fa-file-signature"></i>
+          <span>Evaluaciones y Notas</span>
+        </a>
+
+        <div class="nav-section-title" id="adminMenuTitle">Administración</div>
+        <a class="nav-item" id="navItemAspirantes" onclick="switchView('aspirantes')">
+          <i class="fa-solid fa-address-card"></i>
+          <span>Censos y Solicitudes</span>
+        </a>
+        <a class="nav-item" id="navItemUsuarios" onclick="switchView('usuarios')">
+          <i class="fa-solid fa-users-gear"></i>
+          <span>Gestión de Cuentas</span>
+        </a>
+        <a class="nav-item" id="navItemAuditoria" onclick="switchView('auditoria')">
+          <i class="fa-solid fa-clipboard-list"></i>
+          <span>Auditoría del Sistema</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="authLogout()">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar Sesión
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO DERECHO -->
+    <div class="main-wrapper">
+      
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" onclick="toggleSidebar()">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="topbar-title">
+            <h2 id="topbarViewTitle">Panel de Control de Estudios</h2>
+            <p id="topbarViewSubtitle">Año Escolar 2025 - 2026 • Estado Zulia</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="sync-status-badge" title="Servidor Activo en Puerto 8088">
+            <span class="sync-pulse"></span>
+            <span>Servidor Conectado</span>
+          </div>
+
+          <button class="btn-header-action" onclick="ejecutarSincronizacionCorreo()" title="Sincronizar censos con correo institucional">
+            <i class="fa-solid fa-rotate"></i>
+            <span class="hide-mobile">Sincronizar</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- BODY VIEWS (SPA) -->
+      <main class="content-body">
+
+        <!-- ================= VISTA: DASHBOARD ================= -->
+        <section id="viewDashboard" class="view-section active-view">
+          
+          <!-- Metricas Principales -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-card-inner">
+                <div class="metric-content">
+                  <h4>Matrícula Activa</h4>
+                  <div class="metric-number" id="metricTotalEstudiantes">1.932</div>
+                  <div class="metric-subtitle"><i class="fa-solid fa-arrow-trend-up" style="color:#10b981"></i> 9 Menciones formativas</div>
+                </div>
+                <div class="metric-icon-box icon-blue">
+                  <i class="fa-solid fa-user-graduate"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-card-inner">
+                <div class="metric-content">
+                  <h4>Claustro Docente</h4>
+                  <div class="metric-number" id="metricTotalProfesores">65</div>
+                  <div class="metric-subtitle">135 Cátedras activas</div>
+                </div>
+                <div class="metric-icon-box icon-emerald">
+                  <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-card-inner">
+                <div class="metric-content">
+                  <h4>Censos y Solicitudes</h4>
+                  <div class="metric-number" id="metricTotalAspirantes">0</div>
+                  <div class="metric-subtitle">En espera / procesados</div>
+                </div>
+                <div class="metric-icon-box icon-amber">
+                  <i class="fa-solid fa-inbox"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-card-inner">
+                <div class="metric-content">
+                  <h4>Carnets Emitidos</h4>
+                  <div class="metric-number" id="metricTotalCarnets">0</div>
+                  <div class="metric-subtitle">Código QR Institucional</div>
+                </div>
+                <div class="metric-icon-box icon-purple">
+                  <i class="fa-solid fa-id-card"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Menciones Técnicas Resumen y Acciones Rápidas -->
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3><i class="fa-solid fa-layer-group" style="color:#38bdf8"></i> Distribución por Especialidades Técnicas</h3>
+              <button class="btn-secondary" onclick="switchView('menciones')">
+                <i class="fa-solid fa-eye"></i> Ver Detalle de Menciones
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Nombre de la Mención</th>
+                    <th>Área Productiva</th>
+                    <th>Años Formativos</th>
+                    <th>Estudiantes</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardMencionesTbody">
+                  <tr><td colspan="6" style="text-align: center;">Cargando menciones...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================= VISTA: ESTUDIANTES ================= -->
+        <section id="viewEstudiantes" class="view-section">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3><i class="fa-solid fa-user-graduate" style="color:#60a5fa"></i> Gestión de Matrícula Estudiantil</h3>
+              <div class="header-controls">
+                <div class="search-input-box">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" id="searchEstudiantes" placeholder="Buscar por cédula o nombre..." oninput="filtrarEstudiantes()">
+                </div>
+                <button class="btn-secondary" onclick="exportarEstudiantesExcel()">
+                  <i class="fa-solid fa-file-excel"></i> Exportar
+                </button>
+                <button class="btn-success" id="btnNuevoEstudiante" onclick="abrirModalNuevoEstudiante()">
+                  <i class="fa-solid fa-user-plus"></i> Nuevo Alumno
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Cédula</th>
+                    <th>Estudiante</th>
+                    <th>Año / Sección</th>
+                    <th>Mención Técnica</th>
+                    <th>Representante</th>
+                    <th>Teléfono</th>
+                    <th>Estado</th>
+                    <th style="text-align: right;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="estudiantesTbody">
+                  <tr><td colspan="8" style="text-align: center;">Cargando listado estudiantil...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VISTA: MENCIONES ================= -->
+        <section id="viewMenciones" class="view-section">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3><i class="fa-solid fa-layer-group" style="color:#38bdf8"></i> Las 9 Menciones de Educación Técnica</h3>
+              <div class="header-controls">
+                <div class="search-input-box">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" id="searchMenciones" placeholder="Buscar especialidad..." oninput="filtrarMenciones()">
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Mención</th>
+                    <th>Área Productiva</th>
+                    <th>Jefe de Especialidad</th>
+                    <th>Duración</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="mencionesTbody">
+                  <tr><td colspan="6" style="text-align: center;">Cargando especialidades...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VISTA: DOCENTES ================= -->
+        <section id="viewDocentes" class="view-section">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3><i class="fa-solid fa-chalkboard-user" style="color:#34d399"></i> Claustro de 65 Docentes del Plantel</h3>
+              <div class="header-controls">
+                <div class="search-input-box">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" id="searchDocentes" placeholder="Buscar docente o asignatura..." oninput="filtrarDocentes()">
+                </div>
+                <button class="btn-success" id="btnNuevoDocente" onclick="abrirModalNuevoDocente()">
+                  <i class="fa-solid fa-user-plus"></i> Registrar Docente
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Cédula</th>
+                    <th>Nombre y Apellido</th>
+                    <th>Título / Grado</th>
+                    <th>Departamento / Área</th>
+                    <th>Asignaturas Asignadas</th>
+                    <th>Horas</th>
+                    <th>Estado</th>
+                    <th style="text-align: right;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="docentesTbody">
+                  <tr><td colspan="8" style="text-align: center;">Cargando nómina profesoral...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VISTA: CALIFICACIONES ================= -->
+        <section id="viewCalificaciones" class="view-section">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3><i class="fa-solid fa-file-signature" style="color:#fbbf24"></i> Registro y Control de Calificaciones por Lapsos</h3>
+              <div class="header-controls">
+                <select id="selectMencionNotas" class="custom-input no-icon" style="width: auto;" onchange="cargarEstudiantesParaNotas()">
+                  <option value="">Todas las menciones</option>
+                </select>
+                <select id="selectLapsoNotas" class="custom-input no-icon" style="width: auto;" onchange="cargarEstudiantesParaNotas()">
+                  <option value="1">1er Lapso</option>
+                  <option value="2">2do Lapso</option>
+                  <option value="3">3er Lapso</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Cédula</th>
+                    <th>Estudiante</th>
+                    <th>Año/Mención</th>
+                    <th>Cátedra / Materia</th>
+                    <th>Lapso</th>
+                    <th>Calificación (0-20)</th>
+                    <th>Condición</th>
+                    <th style="text-align: right;">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="notasTbody">
+                  <tr><td colspan="8" style="text-align: center;">Seleccione filtros para ver calificaciones...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VISTA: ASPIRANTES Y CENSOS ================= -->
+        <section id="viewAspirantes" class="view-section">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3><i class="fa-solid fa-address-card" style="color:#c084fc"></i> Censos Web y Solicitudes Institucionales</h3>
+              <div class="header-controls">
+                <button class="btn-primary" style="width: auto; padding: 8px 14px;" onclick="ejecutarSincronizacionCorreo()">
+                  <i class="fa-solid fa-rotate"></i> Sincronizar Bandeja Gmail
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Cédula</th>
+                    <th>Aspirante</th>
+                    <th>Mención Solicitada</th>
+                    <th>Teléfono</th>
+                    <th>Estado</th>
+                    <th style="text-align: right;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="aspirantesTbody">
+                  <tr><td colspan="7" style="text-align: center;">Cargando solicitudes de censo...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VISTA: USUARIOS ================= -->
+        <section id="viewUsuarios" class="view-section">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3><i class="fa-solid fa-users-gear" style="color:#38bdf8"></i> Cuentas de Acceso al Sistema</h3>
+              <div class="header-controls">
+                <button class="btn-success" onclick="abrirModalNuevoUsuario()">
+                  <i class="fa-solid fa-user-plus"></i> Crear Cuenta
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Nombre Completo</th>
+                    <th>Rol</th>
+                    <th>Cédula</th>
+                    <th>Estado</th>
+                    <th>Último Acceso</th>
+                    <th style="text-align: right;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="usuariosTbody">
+                  <tr><td colspan="8" style="text-align: center;">Cargando usuarios...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VISTA: AUDITORÍA ================= -->
+        <section id="viewAuditoria" class="view-section">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h3><i class="fa-solid fa-clipboard-list" style="color:#f59e0b"></i> Registro de Auditoría y Trazabilidad</h3>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Fecha y Hora</th>
+                    <th>Usuario</th>
+                    <th>Módulo</th>
+                    <th>Acción</th>
+                    <th>Detalle</th>
+                    <th>IP</th>
+                  </tr>
+                </thead>
+                <tbody id="auditoriaTbody">
+                  <tr><td colspan="6" style="text-align: center;">Cargando bitácora de auditoría...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       MODAL: CARNET DIGITAL OFICIAL (PREVIEW & PRINT)
+       ======================================================= -->
+  <div id="modalCarnet" class="modal-overlay">
+    <div class="modal-box" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-id-card" style="color:#38bdf8"></i> Carnet Digital Institucional</h3>
+        <button class="modal-close-btn" onclick="cerrarModal('modalCarnet')">&times;</button>
+      </div>
+      <div class="modal-body" style="background: rgba(0,0,0,0.3);">
+        <div id="carnetPrintArea" class="carnet-card-preview">
+          <div class="carnet-top-header">
+            <img src="/logo.jpg" alt="Logo" class="inst-logo-c">
+            <h4>E.T.I. CAPITÁN ANSELMO BELLOSO</h4>
+            <p>Ministerio del Poder Popular para la Educación</p>
+          </div>
+
+          <div class="carnet-photo-box">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+
+          <div class="carnet-info-grid">
+            <div class="carnet-student-name" id="carnetStudentName">NOMBRE DEL ALUMNO</div>
+            <div class="carnet-student-cedula" id="carnetStudentCedula">V-00.000.000</div>
+
+            <div class="carnet-field-row">
+              <span class="carnet-field-label">Mención:</span>
+              <span class="carnet-field-val" id="carnetStudentMencion">MECÁNICA INDUSTRIAL</span>
+            </div>
+            <div class="carnet-field-row">
+              <span class="carnet-field-label">Año y Sección:</span>
+              <span class="carnet-field-val" id="carnetStudentAno">4to Año "A"</span>
+            </div>
+            <div class="carnet-field-row">
+              <span class="carnet-field-label">Periodo Escolar:</span>
+              <span class="carnet-field-val">2025 - 2026</span>
+            </div>
+            <div class="carnet-field-row">
+              <span class="carnet-field-label">Condición:</span>
+              <span class="carnet-field-val" style="color:#34d399">REGULAR</span>
+            </div>
+          </div>
+
+          <div class="carnet-qr-footer">
+            <div style="text-align: left;">
+              <span style="font-size:0.65rem; color:#94a3b8; display:block;">Código de Verificación:</span>
+              <span style="font-size:0.75rem; color:#fff; font-family:monospace; font-weight:700;" id="carnetCode">ETI-2026-0000</span>
+            </div>
+            <div class="qr-box-small">
+              <i class="fa-solid fa-qrcode"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="cerrarModal('modalCarnet')">Cerrar</button>
+        <button class="btn-primary" style="width: auto;" onclick="imprimirCarnet()"><i class="fa-solid fa-print"></i> Imprimir Carnet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       MODAL: CONSTANCIA DE ESTUDIOS
+       ======================================================= -->
+  <div id="modalConstancia" class="modal-overlay">
+    <div class="modal-box" style="max-width: 650px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-file-invoice" style="color:#10b981"></i> Constancia Oficial de Estudios</h3>
+        <button class="modal-close-btn" onclick="cerrarModal('modalConstancia')">&times;</button>
+      </div>
+      <div class="modal-body" id="constanciaPrintArea" style="background:#fff; color:#000; padding:35px; border-radius:8px;">
+        <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:12px; margin-bottom:20px;">
+          <h4 style="font-size:0.9rem; margin:0;">REPÚBLICA BOLIVARIANA DE VENEZUELA</h4>
+          <h4 style="font-size:0.85rem; margin:0;">MINISTERIO DEL PODER POPULAR PARA LA EDUCACIÓN</h4>
+          <h4 style="font-size:0.85rem; margin:0;">ZONA EDUCATIVA DEL ESTADO ZULIA</h4>
+          <h3 style="font-size:1.05rem; margin-top:6px; color:#1e3a8a;">ESCUELA TÉCNICA INDUSTRIAL "CAPITÁN ANSELMO BELLOSO"</h3>
+          <p style="font-size:0.75rem; margin:0; color:#555;">San Francisco - Estado Zulia • Código DEA: S0445D2303</p>
+        </div>
+
+        <h2 style="text-align:center; font-size:1.3rem; margin: 25px 0 20px; text-decoration: underline; letter-spacing: 1px;">CONSTANCIA DE ESTUDIO</h2>
+
+        <p style="font-size:0.95rem; line-height:1.8; text-align:justify; margin-bottom: 25px;">
+          Quien suscribe, la Dirección de la <strong>ESCUELA TÉCNICA INDUSTRIAL "CAPITÁN ANSELMO BELLOSO"</strong>, hace constar por medio de la presente que el(la) ciudadano(a): <strong id="constanciaNombre">NOMBRE COMPLETO</strong>, titular de la Cédula de Identidad <strong>N° <span id="constanciaCedula">V-00.000.000</span></strong>, cursa en este plantel educativo el <strong><span id="constanciaAno">4to Año</span></strong> en la especialidad de: <strong><span id="constanciaMencion">MECÁNICA INDUSTRIAL</span></strong> durante el Año Escolar <strong>2025 - 2026</strong>, demostrando buena conducta y cumplimiento cabal de sus deberes escolares.
+        </p>
+
+        <p style="font-size:0.95rem; line-height:1.8; text-align:justify; margin-bottom: 40px;">
+          Constancia que se expide a petición de la parte interesada en el Municipio San Francisco, a los <span id="constanciaFecha">01 días del mes de Diciembre de 2026</span>.
+        </p>
+
+        <div style="display:flex; justify-content:space-around; text-align:center; margin-top:50px;">
+          <div>
+            <div style="border-top:1px solid #000; width:180px; margin:0 auto 6px;"></div>
+            <p style="font-size:0.8rem; font-weight:bold; margin:0;">MSc. Roberto Pirela</p>
+            <p style="font-size:0.75rem; margin:0;">Director (E)</p>
+          </div>
+          <div>
+            <div style="border-top:1px solid #000; width:180px; margin:0 auto 6px;"></div>
+            <p style="font-size:0.8rem; font-weight:bold; margin:0;">Control de Estudios</p>
+            <p style="font-size:0.75rem; margin:0;">Sello Oficial</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="cerrarModal('modalConstancia')">Cerrar</button>
+        <button class="btn-primary" style="width:auto;" onclick="imprimirConstancia()"><i class="fa-solid fa-print"></i> Imprimir Constancia</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       MODAL: FORMULARIO ESTUDIANTE (CREAR / EDITAR)
+       ======================================================= -->
+  <div id="modalEstudiante" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalEstudianteTitle">Registrar Estudiante</h3>
+        <button class="modal-close-btn" onclick="cerrarModal('modalEstudiante')">&times;</button>
+      </div>
+      <form id="formEstudiante" onsubmit="event.preventDefault(); guardarEstudiante();">
+        <div class="modal-body">
+          <input type="hidden" id="estudianteId">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Cédula de Identidad *</label>
+              <input type="text" id="estCedula" class="custom-input no-icon" placeholder="V-12345678" required>
+            </div>
+            <div class="form-group">
+              <label>Nombre Completo *</label>
+              <input type="text" id="estNombre" class="custom-input no-icon" placeholder="Ej: Carlos Eduardo Romero" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Mención Técnica *</label>
+              <select id="estMencion" class="custom-input no-icon" required>
+                <!-- Opciones dinámicas -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Año Formativo *</label>
+              <select id="estAno" class="custom-input no-icon" required>
+                <option value="1">1er Año</option>
+                <option value="2">2do Año</option>
+                <option value="3">3er Año</option>
+                <option value="4">4to Año</option>
+                <option value="5">5to Año</option>
+                <option value="6">6to Año</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Sección *</label>
+              <input type="text" id="estSeccion" class="custom-input no-icon" placeholder="A, B o C" required>
+            </div>
+            <div class="form-group">
+              <label>Teléfono de Contacto</label>
+              <input type="text" id="estTelefono" class="custom-input no-icon" placeholder="0414-1234567">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Nombre del Representante</label>
+            <input type="text" id="estRepresentante" class="custom-input no-icon" placeholder="Nombre y Apellido del tutor legal">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="cerrarModal('modalEstudiante')">Cancelar</button>
+          <button type="submit" class="btn-primary" style="width: auto;">Guardar Estudiante</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       MODAL: FORMULARIO DOCENTE
+       ======================================================= -->
+  <div id="modalDocente" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalDocenteTitle">Registrar Docente</h3>
+        <button class="modal-close-btn" onclick="cerrarModal('modalDocente')">&times;</button>
+      </div>
+      <form id="formDocente" onsubmit="event.preventDefault(); guardarDocente();">
+        <div class="modal-body">
+          <input type="hidden" id="docenteId">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Cédula *</label>
+              <input type="text" id="docCedula" class="custom-input no-icon" placeholder="V-12345678" required>
+            </div>
+            <div class="form-group">
+              <label>Nombre Completo *</label>
+              <input type="text" id="docNombre" class="custom-input no-icon" placeholder="Prof. Juan Pérez" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Título / Especialidad</label>
+              <input type="text" id="docTitulo" class="custom-input no-icon" placeholder="Ing. Mecánico / Lic. Educación">
+            </div>
+            <div class="form-group">
+              <label>Departamento / Mención</label>
+              <select id="docMencion" class="custom-input no-icon">
+                <!-- Opciones -->
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Asignaturas Impartidas</label>
+            <input type="text" id="docAsignaturas" class="custom-input no-icon" placeholder="Ej: Mecánica Técnica, Resistencia de Materiales">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="cerrarModal('modalDocente')">Cancelar</button>
+          <button type="submit" class="btn-primary" style="width: auto;">Guardar Docente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICACIONES -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Logica y Controlador Web -->
+  <script src="/panel_app.js"></script>
+</body>
+</html>
