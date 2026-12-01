@@ -99,12 +99,38 @@ class LoginWindow(QDialog):
         card_layout.setSpacing(10)
         card_layout.setContentsMargins(15, 10, 15, 15)
 
+        # Barra de banderas oficiales
+        flags_bar = QHBoxLayout()
+        flags_bar.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        flags_bar.setSpacing(10)
+        
+        flag_ve_path = os.path.join(BASE_DIR, "img", "maracaibo", "bandera_venezuela.png")
+        flag_zu_path = os.path.join(BASE_DIR, "img", "maracaibo", "bandera_zulia.png")
+        
+        if os.path.exists(flag_ve_path):
+            lbl_fve = QLabel()
+            pix_ve = QPixmap(flag_ve_path).scaled(28, 18, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
+            lbl_fve.setPixmap(pix_ve)
+            flags_bar.addWidget(lbl_fve)
+            
+        lbl_geo = QLabel("VENEZUELA • ZULIA • SAN FRANCISCO")
+        lbl_geo.setStyleSheet("font-size: 10px; font-weight: 800; color: #f59e0b; letter-spacing: 0.5px;")
+        flags_bar.addWidget(lbl_geo)
+        
+        if os.path.exists(flag_zu_path):
+            lbl_fzu = QLabel()
+            pix_zu = QPixmap(flag_zu_path).scaled(28, 18, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
+            lbl_fzu.setPixmap(pix_zu)
+            flags_bar.addWidget(lbl_fzu)
+            
+        card_layout.addLayout(flags_bar)
+
         # Logo
         lbl_logo = QLabel()
         lbl_logo.setAlignment(Qt.AlignmentFlag.AlignCenter)
         logo_path = os.path.join(BASE_DIR, "logo.jpg")
         if os.path.exists(logo_path):
-            pix = QPixmap(logo_path).scaled(82, 82, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
+            pix = QPixmap(logo_path).scaled(86, 86, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
             lbl_logo.setPixmap(pix)
         card_layout.addWidget(lbl_logo)
 

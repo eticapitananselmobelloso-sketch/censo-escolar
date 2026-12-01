@@ -748,3 +748,330 @@ footer.site-footer-cyber {
   font-size: 13.5px;
   color: #64748b;
 }
+
+/* ===================================================================
+   MEJORAS ULTRA-PREMIUM: IDENTIDAD VENEZUELA / ZULIA / MARACAIBO,
+   GLASSMORPISM, FONDOS DINÁMICOS Y FORMULARIO DE ALTO NIVEL
+   =================================================================== */
+
+/* Fondo dinámico y sutil con gradientes de movimiento */
+body {
+  position: relative;
+  background: radial-gradient(circle at top right, #e0f2fe 0%, #f1f5f9 50%, #e2e8f0 100%);
+  overflow-x: hidden;
+}
+
+#cyber-interactive-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Header enriquecido con imagen de fondo real del Lago y Puente Urdaneta */
+header.site-header-cyber {
+  background: linear-gradient(135deg, rgba(5, 10, 23, 0.94) 0%, rgba(11, 21, 45, 0.92) 50%, rgba(13, 35, 76, 0.88) 100%),
+              url('../img/maracaibo/puente_urdaneta_maracaibo.jpg') center/cover no-repeat;
+  backdrop-filter: blur(8px);
+}
+
+.flag-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+}
+.flag-mini-icon {
+  width: 22px;
+  height: 15px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* HERO CON FOTO REAL DEL PUENTE Y LAGO DE MARACAIBO */
+.hero-cyber-banner {
+  background: linear-gradient(180deg, rgba(3, 7, 18, 0.85) 0%, rgba(8, 20, 44, 0.9) 60%, rgba(13, 35, 76, 0.95) 100%),
+              url('../img/maracaibo/puente_urdaneta_maracaibo.jpg') center/cover no-repeat;
+  box-shadow: inset 0 -20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* EFECTOS GLASSMORPHISM ELEVADOS */
+.content-card-tech {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 20px 50px rgba(11, 37, 69, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+/* SECCIÓN MARACAIBO & ZULIA SHOWCASE */
+.maracaibo-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  margin-top: 25px;
+}
+.maracaibo-photo-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 240px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid var(--slate-200);
+}
+.maracaibo-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.maracaibo-photo-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 35px rgba(11, 37, 69, 0.22);
+}
+.maracaibo-photo-card:hover img {
+  transform: scale(1.12);
+}
+.maracaibo-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(3, 7, 18, 0.95) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px;
+  color: #ffffff;
+}
+.maracaibo-photo-tag {
+  background: var(--gradient-gold);
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  width: fit-content;
+  margin-bottom: 6px;
+}
+.maracaibo-photo-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 3px;
+  color: #ffffff;
+}
+.maracaibo-photo-desc {
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+/* ===================================================================
+   ESTILOS DE FORMULARIO DE CENSO REDISEÑADO ALTO NIVEL
+   =================================================================== */
+.notice-flow-banner {
+  background: linear-gradient(135deg, rgba(239, 246, 255, 0.95) 0%, rgba(219, 234, 254, 0.9) 100%);
+  border: 1.5px solid #93c5fd;
+  border-left: 6px solid #2563eb;
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+  margin-bottom: 35px;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+}
+.notice-flow-banner h4 {
+  color: #1e3a8a;
+  font-size: 17.5px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.notice-flow-banner ol {
+  padding-left: 20px;
+  color: #1e293b;
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+.notice-flow-banner li strong {
+  color: #1d4ed8;
+}
+
+/* Stepper Moderno */
+.wizard-stepper-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin: 30px 0 45px;
+  padding: 0 40px;
+}
+.wizard-stepper-bar::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 60px;
+  right: 60px;
+  height: 4px;
+  background: #e2e8f0;
+  z-index: 1;
+}
+.step-bubble {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.bubble-num {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #cbd5e1;
+  color: #64748b;
+  font-weight: 800;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.step-bubble.active .bubble-num {
+  background: var(--gradient-gold);
+  border-color: #d97706;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.45);
+}
+.bubble-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.step-bubble.active .bubble-title {
+  color: #0b2545;
+}
+
+/* Tarjeta de Sección de Formulario */
+.form-card-section {
+  background: #ffffff;
+  border: 1.5px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 30px rgba(11, 37, 69, 0.04);
+  transition: border-color 0.3s;
+}
+.form-card-section:focus-within {
+  border-color: #38bdf8;
+  box-shadow: 0 12px 35px rgba(56, 189, 248, 0.12);
+}
+.form-card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #0b2545;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Labels e Inputs Pro */
+.input-label-pro {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: #334155;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.input-label-pro .req {
+  color: #ef4444;
+}
+.form-input-pro {
+  width: 100%;
+  padding: 13px 16px;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  color: #0f172a;
+  font-size: 14.5px;
+  font-family: inherit;
+  transition: all 0.25s;
+}
+.form-input-pro:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* File Upload Moderno */
+.file-upload-modern {
+  background: #f8fafc;
+  border: 2px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.25s;
+}
+.file-upload-modern:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+.file-upload-modern input[type="file"] {
+  width: 100%;
+  font-size: 13.5px;
+  color: #475569;
+  cursor: pointer;
+}
+.file-upload-modern small {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .wizard-stepper-bar {
+    padding: 0 10px;
+  }
+  .wizard-stepper-bar::before {
+    left: 20px;
+    right: 20px;
+  }
+  .bubble-title {
+    font-size: 11px;
+  }
+  .bubble-num {
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+  }
+  .content-card-tech {
+    padding: 24px 18px;
+  }
+}

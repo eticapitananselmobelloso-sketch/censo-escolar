@@ -197,6 +197,25 @@ class PanelControl(QMainWindow):
         sidebar_layout.setContentsMargins(12, 22, 12, 18)
         sidebar_layout.setSpacing(5)
         
+        # Banderas oficiales de Venezuela y Estado Zulia
+        top_flags = QHBoxLayout()
+        top_flags.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        top_flags.setSpacing(8)
+        flag_ve = os.path.join(self.base_dir, "img", "maracaibo", "bandera_venezuela.png")
+        flag_zu = os.path.join(self.base_dir, "img", "maracaibo", "bandera_zulia.png")
+        if os.path.exists(flag_ve):
+            l_ve = QLabel()
+            l_ve.setPixmap(QPixmap(flag_ve).scaled(26, 17, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
+            top_flags.addWidget(l_ve)
+        l_txt = QLabel("SAN FRANCISCO • ZULIA")
+        l_txt.setStyleSheet("font-size: 10px; font-weight: 800; color: #38bdf8; letter-spacing: 0.5px;")
+        top_flags.addWidget(l_txt)
+        if os.path.exists(flag_zu):
+            l_zu = QLabel()
+            l_zu.setPixmap(QPixmap(flag_zu).scaled(26, 17, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
+            top_flags.addWidget(l_zu)
+        sidebar_layout.addLayout(top_flags)
+
         # Logo y Escudo
         self.logo_lbl = QLabel()
         self.logo_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -369,6 +388,44 @@ class PanelControl(QMainWindow):
         for c in [self.kpi_estudiantes, self.kpi_profesores, self.kpi_menciones, self.kpi_censo, self.kpi_carnets]:
             kpi_layout.addWidget(c)
         layout.addLayout(kpi_layout)
+
+        # Banner fotográfico panorámico de Maracaibo y el Puente sobre el Lago
+        puente_img = os.path.join(self.base_dir, "img", "maracaibo", "puente_urdaneta_maracaibo.jpg")
+        if os.path.exists(puente_img):
+            banner_frame = QFrame()
+            banner_frame.setFixedHeight(75)
+            banner_frame.setStyleSheet('''
+                QFrame {
+                    background-color: #0c162d;
+                    border: 1.5px solid #1e2f4f;
+                    border-radius: 10px;
+                }
+            ''')
+            h_b = QHBoxLayout(banner_frame)
+            h_b.setContentsMargins(15, 8, 15, 8)
+            
+            lbl_b_img = QLabel()
+            pix_b = QPixmap(puente_img).scaled(110, 60, Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation)
+            lbl_b_img.setPixmap(pix_b)
+            lbl_b_img.setStyleSheet("border-radius: 6px; border: 1px solid #38bdf8;")
+            h_b.addWidget(lbl_b_img)
+            
+            v_b_txt = QVBoxLayout()
+            v_b_txt.setSpacing(2)
+            lbl_b_t = QLabel("VANGUARDIA EDUCATIVA ROBINSONIANA • ESTADO ZULIA, VENEZUELA")
+            lbl_b_t.setStyleSheet("font-size: 12.5px; font-weight: 900; color: #f59e0b; letter-spacing: 0.5px;")
+            lbl_b_d = QLabel("Sede San Francisco • Formando la generación técnica de relevo del parque industrial y petrolero de la cuenca del Lago.")
+            lbl_b_d.setStyleSheet("font-size: 11.5px; color: #cbd5e1;")
+            v_b_txt.addWidget(lbl_b_t)
+            v_b_txt.addWidget(lbl_b_d)
+            h_b.addLayout(v_b_txt)
+            h_b.addStretch()
+            
+            lbl_seal = QLabel("🏛️ FUNDADA 1958")
+            lbl_seal.setStyleSheet("font-size: 11px; font-weight: 800; color: #10b981; background: #064e3b; padding: 4px 10px; border-radius: 6px; border: 1px solid #059669;")
+            h_b.addWidget(lbl_seal)
+            
+            layout.addWidget(banner_frame)
 
         # Tabla de Menciones y Alumnos
         box_men = QGroupBox("📊 Capacidad y Distribución de Especialidades Técnicas (9 Menciones)")
