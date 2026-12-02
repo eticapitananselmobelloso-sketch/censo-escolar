@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Censo Escolar Automatizado 2026-2027 • E.T.I. Capitán Anselmo Belloso</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<!-- BARRA TOP -->
+<div class="top-bar-tech">
+    <div class="top-bar-inner">
+        <div class="top-bar-clean-text">
+            <span><i class="fa-solid fa-location-dot" style="color: #f59e0b;"></i> San Francisco, Estado Zulia</span>
+            <span class="divider-dot">•</span>
+            <span><i class="fa-solid fa-file-signature" style="color: #38bdf8;"></i> Proceso Oficial de Admisión</span>
+        </div>
+        <div>
+            <span class="top-bar-badge-live"><span class="pulse-circle"></span> Año Escolar 2026-2027</span>
+        </div>
+    </div>
+</div>
+
+<!-- CABECERA -->
+<header class="site-header-cyber">
+    <div class="header-wrapper-tech">
+        <div class="header-brand-block">
+            <img src="logo.jpg" alt="Logo" class="logo-glowing">
+            <div class="header-texts">
+                <h1>Formulario Digital de <span class="gold">Censo y Admisión</span></h1>
+                <p>E.T.I. Capitán Anselmo Belloso • Departamento de Control de Estudio y Evaluación</p>
+            </div>
+        </div>
+        <div class="header-kpi-pill">
+            <div class="kpi-unit"><span class="num">9</span><span class="txt">Menciones</span></div>
+            <div style="width: 1px; background: rgba(255,255,255,0.15);"></div>
+            <div class="kpi-unit"><span class="num">1.932</span><span class="txt">Capacidad</span></div>
+        </div>
+    </div>
+</header>
+
+<!-- NAVBAR -->
+<nav class="site-nav-glass">
+    <div class="nav-container-tech">
+        <button class="nav-mobile-toggle" onclick="toggleNavMenu()" aria-label="Abrir Menú"><i class="fa-solid fa-bars"></i></button>
+        <ul class="nav-links-tech">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li><a href="censo.html" class="active btn-nav-censo-glow"><i class="fa-solid fa-file-pen"></i> Realizar Censo</a></li>
+            <li><a href="menciones.html"><i class="fa-solid fa-gears"></i> Menciones & Pensum</a></li>
+            <li><a href="portal_consulta.html"><i class="fa-solid fa-id-card"></i> Carnet & Consulta</a></li>
+            <li><a href="noticias.html"><i class="fa-solid fa-newspaper"></i> Cartelera</a></li>
+            <li><a href="direccion.html"><i class="fa-solid fa-sitemap"></i> Dirección</a></li>
+            <li><a href="contacto.html"><i class="fa-solid fa-headset"></i> Contacto</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="main-wrapper-tech">
+    <div class="content-card-tech">
+        
+        <!-- INSTRUCCIONES DEL FLUJO -->
+        <div class="notice-flow-banner">
+            <h4><i class="fa-solid fa-circle-info"></i> ¿Cómo funciona el proceso de Censo y Admisión?</h4>
+            <ol>
+                <li><strong>Registro de Información:</strong> Llene con exactitud los datos del representante legal y del aspirante.</li>
+                <li><strong>Revisión en el Sistema Institucional:</strong> El Comité de Admisión y Control de Estudio evaluará la solicitud y asignación de cupos.</li>
+                <li><strong>Notificación y Citación Formal por Correo:</strong> Si el aspirante resulta preseleccionado y pasa el censo, <strong>el sistema le enviará una citación oficial directamente al correo suministrado del representante</strong> con la fecha, hora exacta y recaudos físicos a consignar en la institución para formalizar la inscripción definitiva.</li>
+            </ol>
+        </div>
+
+        <!-- STEPPER WIZARD -->
+        <div class="wizard-stepper-bar">
+            <div class="step-bubble active">
+                <div class="bubble-num">1</div>
+                <div class="bubble-title">Representante</div>
+            </div>
+            <div class="step-bubble active">
+                <div class="bubble-num">2</div>
+                <div class="bubble-title">Aspirante</div>
+            </div>
+            <div class="step-bubble active">
+                <div class="bubble-num">3</div>
+                <div class="bubble-title">Mención & Recaudos</div>
+            </div>
+        </div>
+
+        <!-- FORMULARIO OFICIAL FORMSUBMIT -->
+        <form action="https://formsubmit.co/e.t.icapitananselmobelloso@gmail.com" method="POST" enctype="multipart/form-data" id="formCenso">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_subject" value="Nuevo Registro de Censo ETI">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_confirmation" value="true">
+
+            <!-- SECCIÓN 1: REPRESENTANTE -->
+            <div class="form-card-section">
+                <h3 class="form-card-title"><i class="fa-solid fa-user-shield" style="color: #f59e0b;"></i> 1. Datos del Representante Legal</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                    <div>
+                        <label class="input-label-pro">Nombres y Apellidos del Representante <span class="req">*</span></label>
+                        <input type="text" name="nombre_rep" class="form-input-pro" placeholder="Ej: Carlos Eduardo Pérez" required>
+                    </div>
+
+                    <div>
+                        <label class="input-label-pro">Nacionalidad <span class="req">*</span></label>
+                        <select name="nacionalidad_rep" class="form-input-pro" required>
+                            <option value="Venezolano">Venezolano/a</option>
+                            <option value="Extranjero">Extranjero/a</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="input-label-pro">Cédula de Identidad o Pasaporte <span class="req">*</span></label>
+                        <input type="text" name="cedula_rep" class="form-input-pro" placeholder="V-14234567" required>
+                    </div>
+
+                    <div>
+                        <label class="input-label-pro">Correo Electrónico (Para recibir la Citación) <span class="req">*</span></label>
+                        <input type="email" name="email_rep" class="form-input-pro" placeholder="representante@gmail.com" required>
+                        <small style="color: #d97706; font-size: 11.5px; font-weight: 600;">⚠️ Ingrese un correo activo. Aquí recibirá la citación formal si es admitido.</small>
+                    </div>
+
+                    <div>
+                        <label class="input-label-pro">Teléfono Móvil de Contacto <span class="req">*</span></label>
+                        <input type="tel" name="telefono_rep" class="form-input-pro" placeholder="0414-1234567" required>
+                    </div>
+
+                    <div>
+                        <label class="input-label-pro">País de Origen <span class="req">*</span></label>
+                        <input type="text" name="pais_origen" class="form-input-pro" value="Venezuela" required>
+                    </div>
+
+                    <div>
+                        <label class="input-label-pro">Estado de Residencia <span class="req">*</span></label>
+                        <select name="estado_rep" class="form-input-pro" required>
+                            <option value="Zulia" selected>Zulia</option>
+                            <option value="Falcón">Falcón</option>
+                            <option value="Trujillo">Trujillo</option>
+                            <option value="Mérida">Mérida</option>
+                            <option value="Lara">Lara</option>
+                            <option value="Otro">Otro Estado</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="input-label-pro">Municipio y Parroquia <span class="req">*</span></label>
+                        <input type="text" name="parroquia_rep" class="form-input-pro" placeholder="San Francisco / San Francisco" required>
+                    </div>
+
+                    <div style="grid-column: 1 / -1;">
+                        <label class="input-label-pro">Dirección Exacta de Habitación <span class="req">*</span></label>
+                        <input type="text" name="direccion_rep" class="form-input-pro" placeholder="Sector, calle, avenida, número de casa o edificio" required>
+                    </div>
+
+                    <div style="grid-column: 1 / -1;">
+                        <label class="input-label-pro">Fotocopia o Foto del Documento de Identidad del Representante <span class="req">*</span></label>
+                        <div class="file-upload-modern">
+                            <input type="file" name="doc_identidad_rep" accept="image/*,application/pdf" class="form-input-pro" required>
+                            <small style="color: #64748b;">Formatos aceptados: JPG, PNG o PDF. Máximo 3 MB.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: ALUMNO Y MENCIÓN -->
+            <div class="form-card-section">
+                <h3 class="form-card-title"><i class="fa-solid fa-user-graduate" style="color: #f59e0b;"></i> 2. Datos del Aspirante y Selección de Mención</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                    <div>
+                        <label class="input-label-pro">Nombres del Aspirante <span class="req">*</span></label>
+                        <input type="text" name="nombre_alumno" class="form-input-pro" placeholder="Gabriel Alejandro" required>
+                    </div>
+
+                    <div>
+                        <label class="input-label-pro">Apellidos del Aspirante <span class="req">*</span></label>
+                        <input type="text" name="apellido_alumno" class="form-input-pro" placeholder="Hernández Mendoza" required>
+                    </div>
+
+                    <div>
+                        <label class="input-label-pro">Edad del Alumno <span class="req">*</span></label>
+                        <input type="number" name="edad_alumno" class="form-input-pro" min="11" max="25" placeholder="13" required>
+                    </div>
+
+                    <div>
+                        <label class="input-label-pro">Cédula del Alumno (o Escolar) <span class="req">*</span></label>
+                        <input type="text" name="cedula_alumno" class="form-input-pro" placeholder="33123456" required>
+                    </div>
+
+                    <div>
+                        <label class="input-label-pro">Modalidad de Ingreso <span class="req">*</span></label>
+                        <select name="tipo_ingreso" class="form-input-pro" required>
+                            <option value="Nuevo Estudiante">Nuevo Ingreso (1° Año)</option>
+                            <option value="Reincorporación">Reincorporación</option>
+                            <option value="Equivalencias">Equivalencias / Traslado</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="input-label-pro">Mención Técnica a Cursar <span class="req">*</span></label>
+                        <select name="carrera_cursar" id="selectMencion" class="form-input-pro" required>
+                            <option value="">-- Seleccione una de las 9 Menciones --</option>
+                            <option value="Especialidad Transporte-Multimodal">Especialidad Transporte - Multimodal</option>
+                            <option value="Especialidad Transporte Terrestre">Especialidad Transporte - Terrestre</option>
+                            <option value="Especialidad Industrial - Mención Metalmecánica">Especialidad Industrial - Mención Metalmecánica</option>
+                            <option value="Especialidad Industrial - Mención Electrónica">Especialidad Industrial - Mención Electrónica</option>
+                            <option value="Especialidad Industrial - Mención Mecánica Térmica">Especialidad Industrial - Mención Mecánica Térmica</option>
+                            <option value="Especialidad Industrial - Mención Química Industrial">Especialidad Industrial - Mención Química Industrial</option>
+                            <option value="Especialidad Hidrocarburos - Mención Refinación y Petroquímica">Especialidad Hidrocarburos - Mención Refinación y Petroquímica</option>
+                            <option value="Especialidad Hidrocarburos - Mención Petróleo y Gas">Especialidad Hidrocarburos - Mención Petróleo y Gas</option>
+                            <option value="Especialidad Agropecuaria - Mención Tecnología de los Alimentos">Especialidad Agropecuaria - Mención Tecnología de los Alimentos</option>
+                        </select>
+                    </div>
+
+                    <div style="grid-column: 1 / -1;">
+                        <label class="input-label-pro">Foto Tipo Carnet o Partida de Nacimiento del Alumno <span class="req">*</span></label>
+                        <div class="file-upload-modern">
+                            <input type="file" name="doc_identidad_alumno" accept="image/*,application/pdf" class="form-input-pro" required>
+                            <small style="color: #64748b;">Esta foto será utilizada para su expediente escolar y carnetización institucional. Máx. 3 MB.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-cta-gold" style="width: 100%; justify-content: center; font-size: 17px; padding: 18px; border: none; cursor: pointer;">
+                <i class="fa-solid fa-paper-plane"></i> ENVIAR SOLICITUD DE CENSO A CONTROL DE ESTUDIO
+            </button>
+        </form>
+
+        <!-- CONSULTA DE ESTATUS -->
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 25px; margin-top: 40px;">
+            <h3 style="color: #0b2545; font-size: 18px; margin-bottom: 8px;"><i class="fa-solid fa-magnifying-glass"></i> ¿Ya llenaste el censo? Consulta el estatus de tu postulación</h3>
+            <p style="font-size: 14px; color: #64748b; margin-bottom: 15px;">Ingrese el número de cédula del aspirante para verificar si su solicitud está en revisión o ya fue citado para inscripción:</p>
+            <form onsubmit="return consultarEstadoCenso(event)" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <input type="text" id="cedulaConsulta" class="form-input-pro" style="max-width: 300px;" placeholder="Ej: 33123456" required>
+                <button type="submit" class="btn-cta-gold" style="padding: 10px 22px; font-size: 13.5px; border: none; cursor: pointer;">Consultar</button>
+            </form>
+            <div id="resultadoConsulta"></div>
+        </div>
+
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer-cyber">
+    <div class="footer-cyber-grid">
+        <div class="footer-cyber-widget">
+            <h4>E.T.I. Capitán Anselmo Belloso</h4>
+            <p>Control de Estudio y Evaluación Continua.</p>
+        </div>
+        <div class="footer-cyber-widget">
+            <h4>Enlaces</h4>
+            <ul class="footer-nav-list">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="menciones.html">Menciones y Pensum</a></li>
+                <li><a href="portal_consulta.html">Consulta de Estudiante</a></li>
+            </ul>
+        </div>
+        <div class="footer-cyber-widget">
+            <h4>Requisitos Físicos al ser Citado</h4>
+            <p>2 fotos tipo carnet, copia de cédula de alumno y representante, partida de nacimiento original y copia, notas certificadas y constancia de promoción.</p>
+        </div>
+    </div>
+    <div id="versiculoDiarioContenedor"></div>
+  <div class="footer-bottom-cyber">
+        &copy; 2026 Escuela Técnica Industrial Capitán Anselmo Belloso • Donativo de los Estudiantes de la Universidad Experimental Rafael María Baralt, Ing. en Informática Sección 11 Trayecto 3-2.
+    </div>
+</footer>
+
+<script src="js/interactive-bg.js"></script>
+<script src="js/main.js"></script>
+<script>
+    // Preseleccionar mención si viene en parámetro de URL
+    const params = new URLSearchParams(window.location.search);
+    const m = params.get('mencion');
+    if (m) {
+        const select = document.getElementById('selectMencion');
+        const mapa = {
+            'multimodal': 'Especialidad Transporte-Multimodal',
+            'terrestre': 'Especialidad Transporte Terrestre',
+            'metalmecanica': 'Especialidad Industrial - Mención Metalmecánica',
+            'electronica': 'Especialidad Industrial - Mención Electrónica',
+            'termica': 'Especialidad Industrial - Mención Mecánica Térmica',
+            'quimica': 'Especialidad Industrial - Mención Química Industrial',
+            'refinacion': 'Especialidad Hidrocarburos - Mención Refinación y Petroquímica',
+            'petroleo': 'Especialidad Hidrocarburos - Mención Petróleo y Gas',
+            'alimentos': 'Especialidad Agropecuaria - Mención Tecnología de los Alimentos'
+        };
+        if (mapa[m]) select.value = mapa[m];
+    }
+</script>
+</body>
+</html>

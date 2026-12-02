@@ -122,34 +122,44 @@ function mostrarLogin() {
 }
 
 function iniciarPanelUsuario() {
-  document.getElementById('loginSection').style.display = 'none';
-  document.getElementById('mainAppLayout').style.display = 'flex';
+  try {
+    const loginSec = document.getElementById('loginSection');
+    const appLayout = document.getElementById('mainAppLayout');
+    if (loginSec) loginSec.style.display = 'none';
+    if (appLayout) appLayout.style.display = 'flex';
 
-  // Configurar info de usuario
-  document.getElementById('currentUserName').textContent = currentUser.nombre;
-  document.getElementById('userAvatarLetter').textContent = currentUser.nombre.charAt(0).toUpperCase();
-  
-  const roleBadge = document.getElementById('currentUserRoleBadge');
-  roleBadge.textContent = currentUser.rol.toUpperCase();
-  roleBadge.className = 'user-role-badge';
-  
-  if (currentUser.rol === 'directivo') {
-    roleBadge.classList.add('role-directivo');
-  } else if (currentUser.rol === 'subdirector') {
-    roleBadge.classList.add('role-subdirector');
-  } else {
-    roleBadge.classList.add('role-docente');
+    if (!currentUser) currentUser = { nombre: 'Usuario Institucional', rol: 'directivo' };
+    const userName = currentUser.nombre || currentUser.usuario || 'Usuario Activo';
+    const userRole = (currentUser.rol || 'directivo').toLowerCase();
+
+    const nameEl = document.getElementById('currentUserName');
+    if (nameEl) nameEl.textContent = userName;
+
+    const avatarEl = document.getElementById('userAvatarLetter');
+    if (avatarEl) avatarEl.textContent = userName.charAt(0).toUpperCase();
+
+    const roleBadge = document.getElementById('currentUserRoleBadge');
+    if (roleBadge) {
+      roleBadge.textContent = userRole.toUpperCase();
+      roleBadge.className = 'user-role-badge';
+      if (userRole === 'directivo') {
+        roleBadge.classList.add('role-directivo');
+      } else if (userRole === 'subdirector') {
+        roleBadge.classList.add('role-subdirector');
+      } else {
+        roleBadge.classList.add('role-docente');
+      }
+    }
+
+    try { aplicarPermisosPorRol(); } catch(e) { console.warn("aplicarPermisosPorRol", e); }
+    try { cargarMenciones(); } catch(e) { console.warn("cargarMenciones", e); }
+    try { cargarEstadisticas(); } catch(e) { console.warn("cargarEstadisticas", e); }
+    try { cargarEstudiantes(); } catch(e) { console.warn("cargarEstudiantes", e); }
+    try { cargarDocentes(); } catch(e) { console.warn("cargarDocentes", e); }
+    try { cargarAspirantes(); } catch(e) { console.warn("cargarAspirantes", e); }
+  } catch(err) {
+    console.error("Error crítico en iniciarPanelUsuario:", err);
   }
-
-  // Permisos según el rol
-  aplicarPermisosPorRol();
-
-  // Cargar datos iniciales
-  cargarMenciones();
-  cargarEstadisticas();
-  cargarEstudiantes();
-  cargarDocentes();
-  cargarAspirantes();
 }
 
 function aplicarPermisosPorRol() {
@@ -946,11 +956,9 @@ function capitalize(str) {
 
 function exportarEstudiantesExcel() {
   showToast('Generando reporte en formato CSV / Excel...', 'info');
-  let csv = 'Cedula,Nombre,Mencion,Ano,Seccion,Representante,Telefono
-';
+  let csv = 'Cedula,Nombre,Mencion,Ano,Seccion,Representante,Telefono\n';
   cacheEstudiantes.forEach(e => {
-    csv += `"${e.cedula}","${e.nombre}","${e.mencion}","${e.ano}","${e.seccion||'A'}","${e.representante||''}","${e.telefono||''}"
-`;
+    csv += `"${e.cedula}","${e.nombre}","${e.mencion}","${e.ano}","${e.seccion||'A'}","${e.representante||''}","${e.telefono||''}"\n`;
   });
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);

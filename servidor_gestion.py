@@ -96,9 +96,15 @@ class SchoolServerHandler(BaseHTTPRequestHandler):
             self.handle_api_get(path, qs)
             return
 
-        # Front-end estático
-        if path == "/" or path == "/panel" or path == "/index.html":
+        # Front-end estático del Sistema de Gestión Local
+        if path in ["/", "/panel", "/panel_gestion.html", "/gestion"]:
             target = os.path.join(BASE_DIR, "panel_gestion.html")
+            self.serve_file(target)
+            return
+
+        # Si el usuario solicita explícitamente ver la página web del censo en el servidor local
+        if path == "/web" or path == "/censo_web":
+            target = os.path.join(BASE_DIR, "index.html")
             self.serve_file(target)
             return
 

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartelera Informativa Digital • E.T.I. Capitán Anselmo Belloso</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<div class="top-bar-tech">
+    <div class="top-bar-inner">
+        <div>
+            <span><i class="fa-solid fa-bullhorn" style="color: #f59e0b;"></i> Canal de Comunicados y Cartelera Escolar</span>
+        </div>
+        <div>
+            <span class="top-bar-badge-live"><span class="pulse-circle"></span> Actualizado Noviembre 2026</span>
+        </div>
+    </div>
+</div>
+
+<header class="site-header-cyber">
+    <div class="header-wrapper-tech">
+        <div class="header-brand-block">
+            <img src="logo.jpg" alt="Logo" class="logo-glowing">
+            <div class="header-texts">
+                <h1>Cartelera Informativa <span class="gold">Digital</span></h1>
+                <p>Noticias Oficiales, Actividades en Talleres y Cronogramas de Evaluación</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<nav class="site-nav-glass">
+    <div class="nav-container-tech">
+        <button class="nav-mobile-toggle" onclick="toggleNavMenu()" aria-label="Abrir Menú"><i class="fa-solid fa-bars"></i></button>
+        <ul class="nav-links-tech">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li><a href="censo.html" class="btn-nav-censo-glow"><i class="fa-solid fa-file-pen"></i> Realizar Censo</a></li>
+            <li><a href="menciones.html"><i class="fa-solid fa-gears"></i> Menciones & Pensum</a></li>
+            <li><a href="portal_consulta.html"><i class="fa-solid fa-id-card"></i> Carnet & Consulta</a></li>
+            <li><a href="noticias.html" class="active"><i class="fa-solid fa-newspaper"></i> Cartelera</a></li>
+            <li><a href="direccion.html"><i class="fa-solid fa-sitemap"></i> Dirección</a></li>
+            <li><a href="contacto.html"><i class="fa-solid fa-headset"></i> Contacto</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="main-wrapper-tech">
+    <div class="content-card-tech">
+        <div style="margin-bottom: 30px;">
+            <span class="section-badge-tech">Actualidad Etiana</span>
+            <h2 class="section-title-tech">Avisos y Eventos Académicos 2026-2027</h2>
+            <p class="section-desc-tech">Comunicación oficial para estudiantes, representantes y claustro docente de 65 profesores.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px;">
+            
+            <article class="card-mencion-hd">
+                <div class="mencion-image-box">
+                    <img src="img/maracaibo/puente_urdaneta_maracaibo.jpg" alt="Censo Escolar">
+                    <span class="mencion-badge-tag tag-transporte">Control de Estudio</span>
+                </div>
+                <div class="mencion-info-body">
+                    <h3>Apertura del Censo Escolar Digital</h3>
+                    <p>El sistema digital de admisión institucional ya se encuentra operativo para recibir solicitudes a las 9 menciones. Los aspirantes aprobados recibirán la citación por correo.</p>
+                </div>
+            </article>
+
+            <article class="card-mencion-hd">
+                <div class="mencion-image-box">
+                    <img src="img/maracaibo/pdvsa_maracaibo.jpg" alt="Talleres Industriales">
+                    <span class="mencion-badge-tag tag-industrial">Talleres Técnicos</span>
+                </div>
+                <div class="mencion-info-body">
+                    <h3>Mantenimiento y Calibración de Maquinarias</h3>
+                    <p>Culminó con éxito la puesta a punto de los tornos, fresadoras universales y tableros PLC para las prácticas formativas del nuevo año lectivo.</p>
+                </div>
+            </article>
+
+            <article class="card-mencion-hd">
+                <div class="mencion-image-box">
+                    <img src="img/maracaibo/teatro_baralt_maracaibo.jpg" alt="Pasantías">
+                    <span class="mencion-badge-tag tag-hidrocarburos">Pasantías 480h</span>
+                </div>
+                <div class="mencion-info-body">
+                    <h3>Convenios con el Parque Industrial Zuliano</h3>
+                    <p>Se renovaron alianzas estratégicas para que nuestros técnicos de 6° año realicen sus 480 horas de pasantías en complejos petroquímicos y de alimentos.</p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer-cyber">
+    <div id="versiculoDiarioContenedor"></div>
+  <div class="footer-bottom-cyber">
+        &copy; 2026 Escuela Técnica Industrial Capitán Anselmo Belloso • Donativo de los Estudiantes de la Universidad Experimental Rafael María Baralt, Ing. en Informática Sección 11 Trayecto 3-2.
+    </div>
+</footer>
+
+<script src="js/interactive-bg.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
