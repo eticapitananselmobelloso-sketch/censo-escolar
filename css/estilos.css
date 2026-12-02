@@ -1299,3 +1299,148 @@ header.site-header-cyber {
   display: block;
   padding: 0;
 }
+
+
+/* ===================================================================
+   MEJORAS RESPONSIVE AVANZADAS (MÓVIL, TABLET Y PANTALLAS PEQUEÑAS)
+   =================================================================== */
+
+/* Menú Móvil Hamburguesa */
+.nav-mobile-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: var(--primary-blue, #0b2545);
+  cursor: pointer;
+  padding: 10px;
+}
+
+@media (max-width: 992px) {
+  .nav-mobile-toggle {
+    display: block;
+  }
+
+  .nav-container-tech {
+    position: relative;
+    padding: 10px 16px;
+  }
+
+  .nav-links-tech {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    padding: 14px 8px;
+    gap: 4px;
+    margin-top: 10px;
+  }
+
+  .nav-links-tech.mobile-expanded {
+    display: flex !important;
+  }
+
+  .nav-links-tech li {
+    width: 100%;
+  }
+
+  .nav-links-tech li a {
+    display: flex;
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14.5px;
+  }
+
+  .btn-nav-censo-glow {
+    text-align: center;
+    justify-content: center;
+    margin-top: 6px;
+  }
+
+  .top-bar-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .top-bar-clean-text {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .top-bar-clean-text .divider-dot {
+    display: none;
+  }
+
+  .header-wrapper-tech {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .header-brand-block {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .header-kpi-pill {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-cyber-banner {
+    padding: 40px 16px 60px;
+  }
+
+  .main-wrapper-tech {
+    padding: 20px 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .logo-glowing {
+    width: 80px;
+    height: 80px;
+  }
+
+  .header-texts h1 {
+    font-size: 22px;
+  }
+
+  .header-texts p {
+    font-size: 12.5px;
+  }
+
+  .form-card-section {
+    padding: 18px 14px;
+  }
+
+  .form-input-pro {
+    font-size: 14px;
+    padding: 11px 13px;
+  }
+
+  .bubble-title {
+    display: none;
+  }
+
+  .wizard-stepper-bar {
+    padding: 0 5px;
+  }
+
+  .bubble-num {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .footer-cyber-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    text-align: center;
+  }
+}

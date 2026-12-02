@@ -932,3 +932,26 @@ function exportarEstudiantesExcel() {
 function mostrarPensum(codigo, nombre) {
   showToast(`Mención ${nombre} (${codigo}): 6 años técnicos de formación práctica`, 'info');
 }
+
+// ========================================================
+// CONTROL DE NAVEGACIÓN RESPONSIVE (MÓVIL / TABLET)
+// ========================================================
+function toggleSidebar() {
+  const sidebar = document.getElementById('mainSidebar');
+  if (sidebar) {
+    sidebar.classList.toggle('mobile-open');
+  }
+}
+
+// Cerrar sidebar al hacer click en un item del menú en móvil
+document.addEventListener('DOMContentLoaded', () => {
+  const navItems = document.querySelectorAll('.sidebar-nav .nav-item');
+  navItems.forEach(item => {
+    item.addEventListener('click', () => {
+      if (window.innerWidth <= 992) {
+        const sidebar = document.getElementById('mainSidebar');
+        if (sidebar) sidebar.classList.remove('mobile-open');
+      }
+    });
+  });
+});

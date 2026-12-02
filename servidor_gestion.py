@@ -623,18 +623,15 @@ class SchoolServerHandler(BaseHTTPRequestHandler):
                 self.send_json({"ok": True, "message": "Usuario creado con éxito", "id": cursor.lastrowid})
                 return
 
-            # 8. Sincronización Manual de Datos / Respaldo
+            # 8. Sincronización Manual de Datos / Respaldo Multicanal
             elif path in ["/api/sincronizar", "/api/sincronizar_correo"]:
-                # Realiza un snapshot de datos y verificación de buzón censo
-                msg_sync = "Sincronización y auditoría completada con éxito"
+                msg_sync = "Sincronización completada con éxito"
                 try:
-                    import subprocess
-                    script_p = os.path.join(BASE_DIR, 'procesar_censo.py')
-                    if os.path.exists(script_p):
-                        subprocess.run([sys.executable, script_p, '--una-vez'], capture_output=True, timeout=8)
-                        msg_sync = "Sincronización procesada y buzón consultado con éxito"
-                except Exception:
-                    pass
+                    import modulo_sincronizacion
+                    res_sync = modulo_sincronizacion.sincronizar_todo()
+                    msg_sync = res_sync.get("mensaje", msg_sync)
+                except Exception as e_sync:
+                    msg_sync = f"Verificación local completada: {str(e_sync)}"
 
                 cursor.execute("SELECT COUNT(*) FROM estudiantes")
                 tot_e = cursor.fetchone()[0]

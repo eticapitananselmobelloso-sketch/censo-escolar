@@ -1149,3 +1149,33 @@ body {
   from { transform: translateX(100%); opacity: 0; }
   to { transform: translateX(0); opacity: 1; }
 }
+
+
+/* --- REFUERZO RESPONSIVE ADICIONAL PARA DISPOSITIVOS MÓVILES Y PANTALLAS TÁCTILES --- */
+@media (max-width: 768px) {
+  .topbar-right .sync-status-badge {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+  .sync-status-badge span:not(.sync-pulse) {
+    display: none;
+  }
+  .table-responsive {
+    border-radius: var(--radius-sm);
+    box-shadow: inset -5px 0 10px -5px rgba(0,0,0,0.5);
+  }
+  .data-table th, .data-table td {
+    padding: 10px 8px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .btn-action-sm {
+    padding: 6px 8px;
+    font-size: 0.75rem;
+  }
+  .modal-box {
+    width: 95% !important;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}

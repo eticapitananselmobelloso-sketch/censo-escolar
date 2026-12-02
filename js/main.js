@@ -242,3 +242,11 @@ if (document.readyState === 'loading') {
 } else {
   cargarVersiculoDelDia();
 }
+
+// Función para desplegar/contraer menú móvil
+function toggleNavMenu() {
+    const navLinks = document.querySelector('.nav-links-tech');
+    if (navLinks) {
+        navLinks.classList.toggle('mobile-expanded');
+    }
+}
