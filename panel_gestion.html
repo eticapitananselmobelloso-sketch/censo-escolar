@@ -36,22 +36,26 @@
       </div>
 
       <form id="formLogin" onsubmit="event.preventDefault(); authLogin();">
-        <div class="form-group">
-          <label><i class="fa-solid fa-user-shield"></i> Usuario / Cédula</label>
-          <div class="input-with-icon">
-            <i class="fa-solid fa-user"></i>
-            <input type="text" id="loginUsername" placeholder="Ej: directivo, V-12345678" required autocomplete="username">
-          </div>
+        <!-- MENSAJE DE ALERTA VISUAL EN ROJO SI LA CONTRASEÑA ES ERRADA -->
+        <div id="loginAlertError" style="display: none; background: rgba(239, 68, 68, 0.18); border: 1.5px solid #ef4444; color: #fca5a5; padding: 12px 14px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 16px; align-items: center; gap: 10px; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);">
+          <i class="fa-solid fa-circle-exclamation" style="color: #ef4444; font-size: 1.25rem; flex-shrink: 0;"></i>
+          <span id="loginAlertText" style="font-weight: 600;">⚠️ Contraseña errada. Verifique sus credenciales.</span>
         </div>
 
+        <div class="form-group">
+          <label><i class="fa-solid fa-user-shield"></i> Usuario, Correo Electrónico o Cédula</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="loginUsername" placeholder="Ej: admin o admin@etibelloso.edu.ve" required autocomplete="username" oninput="limpiarAlertaLogin()">
+          </div>
+        </div>
         <div class="form-group">
           <label><i class="fa-solid fa-lock"></i> Contraseña</label>
           <div class="input-with-icon">
             <i class="fa-solid fa-key"></i>
-            <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
+            <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password" oninput="limpiarAlertaLogin()">
           </div>
         </div>
-
         <button type="submit" id="btnLoginSubmit" class="btn-primary">
           <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión en Sistema
         </button>

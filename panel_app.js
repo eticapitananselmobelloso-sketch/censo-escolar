@@ -45,8 +45,16 @@ async function authLogin() {
   const username = document.getElementById('loginUsername').value.trim();
   const password = document.getElementById('loginPassword').value.trim();
   const submitBtn = document.getElementById('btnLoginSubmit');
+  const alertBox = document.getElementById('loginAlertError');
+  const alertText = document.getElementById('loginAlertText');
+
+  if (alertBox) alertBox.style.display = 'none';
 
   if (!username || !password) {
+    if (alertBox && alertText) {
+      alertText.textContent = '⚠️ Por favor complete su usuario o correo y su contraseña.';
+      alertBox.style.display = 'flex';
+    }
     showToast('Ingrese usuario y contraseña', 'warning');
     return;
   }
@@ -60,9 +68,10 @@ async function authLogin() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ usuario: username, password: password })
     });
-
     const data = await res.json();
+
     if (res.ok && data.success) {
+      if (alertBox) alertBox.style.display = 'none';
       currentToken = data.token;
       currentUser = data.usuario;
       localStorage.setItem('sige_token', currentToken);
@@ -70,14 +79,32 @@ async function authLogin() {
       showToast(`¡Bienvenido(a), ${currentUser.nombre}!`, 'success');
       iniciarPanelUsuario();
     } else {
-      showToast(data.error || 'Credenciales inválidas', 'danger');
+      const errorMsg = data.error || '⚠️ Contraseña errada o usuario no encontrado. Verifique sus credenciales.';
+      if (alertBox && alertText) {
+        alertText.textContent = errorMsg;
+        alertBox.style.display = 'flex';
+        // Animación de sacudida
+        alertBox.style.animation = 'none';
+        alertBox.offsetHeight; /* trigger reflow */
+        alertBox.style.animation = 'shakeAnim 0.3s ease';
+      }
+      showToast(errorMsg, 'danger');
     }
   } catch (err) {
+    if (alertBox && alertText) {
+      alertText.textContent = '❌ Error de comunicación con el servidor (puerto 8088).';
+      alertBox.style.display = 'flex';
+    }
     showToast('Error de conexión con el servidor port 8088', 'danger');
   } finally {
     submitBtn.disabled = false;
     submitBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión en Sistema';
   }
+}
+
+function limpiarAlertaLogin() {
+  const alertBox = document.getElementById('loginAlertError');
+  if (alertBox) alertBox.style.display = 'none';
 }
 
 function authLogout() {
