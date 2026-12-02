@@ -137,7 +137,7 @@ class SchoolServerHandler(BaseHTTPRequestHandler):
 
         try:
             # 1. Info del Servidor & Estadísticas Generales
-            if path == "/api/stats":
+            if path in ["/api/stats", "/api/estadisticas"]:
                 cursor.execute("SELECT COUNT(*) FROM estudiantes")
                 tot_est = cursor.fetchone()[0]
 
@@ -177,6 +177,10 @@ class SchoolServerHandler(BaseHTTPRequestHandler):
                     "ok": True,
                     "estudiantes": tot_est,
                     "docentes": tot_prof,
+                    "total_estudiantes": tot_est,
+                    "total_profesores": tot_prof,
+                    "total_aspirantes": tot_asp,
+                    "total_carnets": 0,
                     "menciones": tot_menc,
                     "catedras": tot_cat,
                     "aspirantes_pendientes": tot_asp,
@@ -377,6 +381,12 @@ class SchoolServerHandler(BaseHTTPRequestHandler):
                 self.send_json({"ok": True, "data": msgs})
                 return
 
+                        # Endpoint de Auditoría
+            elif path == "/api/auditoria":
+                cursor.execute("SELECT * FROM auditoria ORDER BY id DESC LIMIT 50")
+                logs = [dict(r) for r in cursor.fetchall()]
+                self.send_json({"ok": True, "data": logs})
+                return
             elif path == "/api/soporte/respaldo":
                 db_p = os.path.join(BASE_DIR, "censo_belloso.db")
                 size_bytes = os.path.getsize(db_p) if os.path.exists(db_p) else 0

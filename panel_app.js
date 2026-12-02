@@ -263,7 +263,11 @@ async function apiFetch(endpoint, options = {}) {
     throw new Error('Sesión expirada');
   }
 
-  return res.json();
+  const json = await res.json();
+  if (json && json.data !== undefined) {
+    return json.data;
+  }
+  return json;
 }
 
 // ========================================================
@@ -299,7 +303,7 @@ async function cargarMenciones() {
           <td><span class="table-tag tag-blue">${m.codigo}</span></td>
           <td><strong>${m.nombre}</strong></td>
           <td>${m.area}</td>
-          <td>${m.anos_duracion} Años (1° a 6°)</td>
+          <td>${(m.duracion_anios || m.anos_duracion || 6)} Años (1° a 6°)</td>
           <td><span class="table-tag tag-emerald">Activo</span></td>
           <td><button class="btn-action-icon" title="Ver Pensum" onclick="switchView('menciones')"><i class="fa-solid fa-arrow-right"></i></button></td>
         </tr>
@@ -314,8 +318,8 @@ async function cargarMenciones() {
           <td><span class="table-tag tag-blue">${m.codigo}</span></td>
           <td><strong>${m.nombre}</strong><br><small style="color:#94a3b8">${m.descripcion || ''}</small></td>
           <td>${m.area}</td>
-          <td>${m.jefe_departamento || 'Coordinación Técnica'}</td>
-          <td>${m.anos_duracion} Años</td>
+          <td>${(m.jefe_mencion || m.jefe_departamento || 'Coordinación Técnica') || 'Coordinación Técnica'}</td>
+          <td>${(m.duracion_anios || m.anos_duracion || 6)} Años</td>
           <td>
             <button class="btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;" onclick="mostrarPensum('${m.codigo}', '${m.nombre}')">
               <i class="fa-solid fa-book-open"></i> Pensum
@@ -373,18 +377,18 @@ function renderEstudiantes(estudiantes) {
   tbody.innerHTML = estudiantes.map(e => `
     <tr>
       <td><strong>${e.cedula}</strong></td>
-      <td><strong>${e.nombre}</strong></td>
-      <td>${e.ano} Año "${e.seccion || 'A'}"</td>
-      <td><span class="table-tag tag-blue">${e.mencion || 'General'}</span></td>
+      <td><strong>${e.nombre || (e.nombres + " " + (e.apellidos || "")).trim()}</strong></td>
+      <td>${e.anio || e.ano || 1}° Año "${e.seccion || 'A'}"</td>
+      <td><span class="table-tag tag-blue">${e.nombre_mencion || e.mencion || 'General'}</span></td>
       <td>${e.representante || 'N/A'}</td>
       <td>${e.telefono || 'N/A'}</td>
       <td><span class="table-tag tag-emerald">${e.estado || 'REGULAR'}</span></td>
       <td style="text-align: right;">
         <div class="action-btn-group" style="justify-content: flex-end;">
-          <button class="btn-action-icon" title="Emitir Carnet Digital" onclick="generarCarnetModal('${e.cedula}', '${escapeHtml(e.nombre)}', '${escapeHtml(e.mencion)}', '${e.ano}', '${e.seccion || 'A'}')">
+          <button class="btn-action-icon" title="Emitir Carnet Digital" onclick="generarCarnetModal('${e.cedula}', '${escapeHtml(e.nombre || (e.nombres + " " + (e.apellidos || "")).trim())}', '${escapeHtml(e.nombre_mencion || e.mencion || "General")}', '${e.anio || e.ano || 1}', '${e.seccion || 'A'}')">
             <i class="fa-solid fa-id-card"></i>
           </button>
-          <button class="btn-action-icon" title="Constancia de Estudios" onclick="generarConstanciaModal('${e.cedula}', '${escapeHtml(e.nombre)}', '${escapeHtml(e.mencion)}', '${e.ano}', '${e.seccion || 'A'}')">
+          <button class="btn-action-icon" title="Constancia de Estudios" onclick="generarConstanciaModal('${e.cedula}', '${escapeHtml(e.nombre || (e.nombres + " " + (e.apellidos || "")).trim())}', '${escapeHtml(e.nombre_mencion || e.mencion || "General")}', '${e.anio || e.ano || 1}', '${e.seccion || 'A'}')">
             <i class="fa-solid fa-file-invoice"></i>
           </button>
           ${!isDocente ? `
@@ -444,7 +448,7 @@ function renderDocentes(docentes) {
   tbody.innerHTML = docentes.map(d => `
     <tr>
       <td><strong>${d.cedula}</strong></td>
-      <td><strong>${d.nombre}</strong></td>
+      <td><strong>${d.nombre || (d.nombres + " " + (d.apellidos || "")).trim()}</strong></td>
       <td>${d.titulo || 'Docente Técnico'}</td>
       <td><span class="table-tag tag-blue">${d.departamento || 'Especialidades'}</span></td>
       <td><small>${d.asignaturas || 'Cátedras Técnicas'}</small></td>
@@ -514,7 +518,7 @@ async function cargarEstudiantesParaNotas() {
       return `
         <tr>
           <td><strong>${e.cedula}</strong></td>
-          <td><strong>${e.nombre}</strong></td>
+          <td><strong>${e.nombre || (e.nombres + " " + (e.apellidos || "")).trim()}</strong></td>
           <td>${e.ano} Año - ${e.mencion}</td>
           <td>Taller Técnico Especializado</td>
           <td><span class="table-tag tag-blue">${lapso}° Lapso</span></td>
