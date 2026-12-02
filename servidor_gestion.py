@@ -423,34 +423,53 @@ class SchoolServerHandler(BaseHTTPRequestHandler):
 
         try:
             # 1. Login
+            # 1. Login
             if path == "/api/login":
-                user = body.get("username", "").strip()
+                user = (body.get("username") or body.get("usuario") or "").strip()
                 pwd = body.get("password", "").strip()
+                if not user or not pwd:
+                    self.send_json({"ok": False, "success": False, "error": "Por favor ingrese usuario y contraseña"}, 400)
+                    return
                 import hashlib
                 pwd_hash = hashlib.sha256(pwd.encode('utf-8')).hexdigest()
-                # Permitir ingresar con username o email, y verificar por hash SHA256 o texto plano (por compatibilidad)
-                cursor.execute("SELECT id, username, rol, email FROM usuarios WHERE (username = ? OR email = ?) AND (password = ? OR password = ?)", (user, user, pwd_hash, pwd))
+                cursor.execute("""
+                    SELECT id, coalesce(usuario, username) as usuario, rol, email, coalesce(nombre_completo, usuario, username) as nombre 
+                    FROM usuarios 
+                    WHERE (usuario = ? OR username = ? OR email = ?) AND (password = ? OR password = ?)
+                """, (user, user, user, pwd_hash, pwd))
                 row = cursor.fetchone()
                 if row:
                     user_data = dict(row)
-                    # Si es docente, buscar su profesor_id
+                    rol_normalizado = (row['rol'] or 'docente').lower()
+                    if 'direct' in rol_normalizado or 'admin' in rol_normalizado or 'master' in rol_normalizado:
+                        user_data['rol'] = 'directivo'
+                    elif 'sub' in rol_normalizado or 'control' in rol_normalizado:
+                        user_data['rol'] = 'subdirector'
+                    else:
+                        user_data['rol'] = 'docente'
+
                     cursor.execute("SELECT id, nombres, apellidos, especialidad FROM profesores WHERE email = ? OR cedula = ?", (row['email'], user))
                     prof = cursor.fetchone()
                     if prof:
                         user_data['profesor_id'] = prof['id']
                         user_data['profesor_nombre'] = f"{prof['nombres']} {prof['apellidos']}"
                         user_data['especialidad'] = prof['especialidad']
-
+                    
                     self.send_json({
                         "ok": True,
+                        "success": True,
                         "message": "Autenticación exitosa",
-                        "user": user_data
+                        "token": f"jwt_session_{row['id']}_{datetime.now().strftime('%Y%m%d%H%M%S')}",
+                        "user": user_data,
+                        "usuario": user_data
                     })
                 else:
-                    self.send_error_json("Usuario o contraseña incorrectos", 401)
+                    self.send_json({
+                        "ok": False,
+                        "success": False,
+                        "error": "⚠️ Contraseña errada o usuario no encontrado. Verifique sus credenciales institucionales."
+                    }, 401)
                 return
-
-            # 2. Crear Estudiante (Directivo)
             elif path == "/api/estudiantes":
                 cedula = body.get("cedula", "").strip()
                 nombres = body.get("nombres", "").strip()
